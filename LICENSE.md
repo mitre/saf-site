@@ -1,6 +1,6 @@
 # License
 
-©2026 The MITRE Corporation. ALL RIGHTS RESERVED.
+©2026 The MITRE Corporation.
 
 Approved for Public Release; Distribution Unlimited. Case Number 26-0705.
 
