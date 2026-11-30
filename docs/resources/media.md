@@ -43,10 +43,10 @@ wideLayout: true
 />
 
 <MediaCard
-  href="/SAF-Executive-Level-Summary.pdf"
+  href="/MITRE-SAF-Overview-2026.pdf"
   icon="document"
-  title="Executive Summary"
-  meta="Leadership overview • PDF"
+  title="MITRE SAF Overview"
+  meta="Full overview deck • 42 slides • PDF"
   description="High-level overview of MITRE SAF capabilities and benefits for organizational leadership and decision makers."
   action="Download PDF"
   download
@@ -57,7 +57,7 @@ wideLayout: true
   icon="document"
   title="The New Normalized OHDF"
   meta="Technical deep dive • PDF"
-  description="Technical overview of the OASIS MITRE Heimdall™ Data Format (OHDF) and how it enables unified security data analysis."
+  description="Technical overview of the OASIS MITRE Heimdall Data Format (OHDF) and how it enables unified security data analysis."
   action="Download PDF"
   download
 />
