@@ -1,20 +1,25 @@
 import type { HeadConfig } from 'vitepress'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vitepress'
 import { redirects } from './config/redirects'
 import { getTrainingSidebar } from './config/trainingSidebar'
+import { buildRedirectOutputs } from './lib/build-redirects'
 import { markdownItSmartScript } from './plugins/markdown-it-smartscript'
 
 // VitePress config supports top-level await for dynamic data loading
 // eslint-disable-next-line antfu/no-top-level-await
 const trainingSidebar = await getTrainingSidebar()
 
-// GitHub Pages serves project sites from a subpath (mitre.github.io/saf-site/);
-// Cloudflare Pages serves from the root. GITHUB_PAGES is set by pages.yml only.
-const base = process.env.GITHUB_PAGES ? '/saf-site/' : '/'
+// Both hosts serve from the root: Cloudflare Pages natively, and GitHub Pages
+// because the site has the custom domain saf.mitre.org, which is served at its
+// root rather than at the /saf-site/ project subpath. (GitHub 301s the old
+// mitre.github.io/saf-site/ URL to the custom domain, so nothing needs the
+// subpath.) Keep this a named constant: buildEnd and the favicon href below
+// both prefix with it.
+const base = '/'
 
 // Static string props: headline="...", title="...", description="..."
 const STATIC_STRING_PROP_REGEX = /\b(?:headline|title|description)\s*=\s*"([^"]+)"/g
@@ -61,25 +66,26 @@ export default defineConfig({
   base,
 
   buildEnd(siteConfig) {
-    for (const [from, to] of Object.entries(redirects)) {
-      // Redirect targets are root-relative; prefix them with the base
-      const target = to.startsWith('/') ? base + to.slice(1) : to
-      const filePath = join(siteConfig.outDir, from, 'index.html')
+    const { redirectsFile, metaRefreshPages } = buildRedirectOutputs(redirects, base)
+
+    // Cloudflare Pages: real 301s, which non-browser clients actually follow
+    writeFileSync(join(siteConfig.outDir, '_redirects'), redirectsFile)
+
+    // GitHub Pages has no _redirects support, so page redirects also ship as
+    // meta-refresh stubs. Asset-looking sources are excluded upstream: a
+    // directory named "foo.pdf" would collide with the real asset.
+    for (const page of metaRefreshPages) {
+      const filePath = join(siteConfig.outDir, page.path)
       const dir = dirname(filePath)
+      if (existsSync(dir) && !statSync(dir).isDirectory()) {
+        throw new Error(
+          `Cannot write redirect stub: ${dir} exists but is not a directory. `
+          + 'A redirect source collides with a real file at the same path.',
+        )
+      }
       if (!existsSync(dir))
         mkdirSync(dir, { recursive: true })
-      writeFileSync(filePath, [
-        '<!DOCTYPE html>',
-        '<html>',
-        '<head>',
-        `  <meta http-equiv="refresh" content="0;url=${target}">`,
-        `  <link rel="canonical" href="${target}">`,
-        '</head>',
-        '<body>',
-        `  <p>This page has moved to <a href="${target}">${target}</a>.</p>`,
-        '</body>',
-        '</html>',
-      ].join('\n'))
+      writeFileSync(filePath, page.html)
     }
   },
 
