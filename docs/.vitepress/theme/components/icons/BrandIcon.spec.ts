@@ -36,6 +36,16 @@ describe('brandIcon local SVG resolution', () => {
     expect(srcFor('CINC AUDITOR')).toBe('/icons/cinc.svg')
   })
 
+  it('prefers the most specific product mark over the generic MITRE org mark', () => {
+    isDark.value = false
+    expect(srcFor('MITRE Heimdall™')).toBe('/icons/heimdall.svg')
+    expect(srcFor('MITRE SAF CLI™')).toBe('/icons/saf-logo.svg')
+    expect(srcFor('MITRE Vulcan™')).toBe('/icons/saf-logo.svg')
+    expect(srcFor('MITRE eMASSer™')).toBe('/icons/saf-logo.svg')
+    expect(srcFor('MITRE')).toBe('/icons/mitre-m.svg')
+    expect(srcFor('The MITRE Corporation')).toBe('/icons/mitre-m.svg')
+  })
+
   describe('dark-background variants', () => {
     it('swaps to the dark variant when the site is in dark mode', () => {
       isDark.value = true

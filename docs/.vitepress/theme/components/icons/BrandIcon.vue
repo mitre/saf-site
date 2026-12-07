@@ -194,10 +194,21 @@ const localSvg = computed(() => {
   for (const map of maps) {
     if (map[key])
       return withBase(map[key])
+    // Prefer the longest (most specific) key contained in props.name so product
+    // names like "MITRE Heimdall" or "MITRE SAF CLI" beat the generic "mitre" key.
+    let bestPath: string | null = null
+    let bestLen = 0
     for (const [name, path] of Object.entries(map)) {
-      if (key.includes(name) || name.includes(key)) {
-        return withBase(path)
+      if (key.includes(name) && name.length > bestLen) {
+        bestPath = path
+        bestLen = name.length
       }
+    }
+    if (bestPath)
+      return withBase(bestPath)
+    for (const [name, path] of Object.entries(map)) {
+      if (name.includes(key))
+        return withBase(path)
     }
   }
   return null

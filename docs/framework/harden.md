@@ -18,6 +18,7 @@ const hardenTools = [
 
 <PageSection
   orientation="horizontal"
+  ratio="wide-content"
   headline="SAF Framework"
   description="Have you ever wished you could automate your way out of a thankless security configuration task, but didn't have the time to invest to do it right? The Harden pillar of MITRE SAF™ helps you apply security configurations and controls to your systems using automated hardening content, paired with the same configuration management tools and processes your team is likely already familiar with. Transform compliance requirements into actionable remediation with Infrastructure as Code."
   :links="[
@@ -122,6 +123,11 @@ const hardenTools = [
     align-items: center;
     justify-content: center;
     min-height: 300px;
+  }
+
+  .framework-desktop-icon svg {
+    max-width: 100%;
+    height: auto;
   }
 }
 </style>

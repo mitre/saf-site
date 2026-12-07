@@ -232,17 +232,6 @@
     padding-right: 2rem !important;
   }
 
-  /* Give more space to visual side (screenshots) in horizontal layout */
-  /* Normal layout: visual on right (60%), content on left (40%) */
-  .wide-layout .page-section--horizontal .page-section-container {
-    grid-template-columns: 2fr 3fr !important;
-  }
-
-  /* Reversed layout: visual on left (60%), content on right (40%) */
-  .wide-layout .page-section--horizontal.page-section--reverse .page-section-container {
-    grid-template-columns: 3fr 2fr !important;
-  }
-
   /* Allow screenshots to use full width and remove border/background */
   .wide-layout .screenshot {
     max-width: 100% !important;

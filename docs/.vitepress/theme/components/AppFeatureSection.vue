@@ -13,6 +13,7 @@ defineProps<Props>()
 <template>
   <PageSection
     :orientation="(feature.orientation || 'horizontal') as any"
+    ratio="wide-visual"
     :variant="(feature.variant || 'default') as any"
     :reverse="!!feature.reverse"
     :headline="feature.headline"
