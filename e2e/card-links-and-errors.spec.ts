@@ -41,7 +41,7 @@ test.describe('console hygiene and valid anchor nesting', () => {
         pageErrors.push(err.message)
       })
 
-      const response = await page.goto(route, { waitUntil: 'networkidle' })
+      const response = await page.goto(route, { waitUntil: 'load' })
       expect(response?.status(), `HTTP status for ${route}`).toBeLessThan(400)
 
       const nestedAnchors = await page.locator('a a').count()

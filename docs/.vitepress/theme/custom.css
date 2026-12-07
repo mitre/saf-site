@@ -21,6 +21,11 @@
   --vp-c-brand-1: #005288;
   --vp-c-brand-2: #0066a8;
   --vp-c-brand-3: #0080cc;
+  /* Hero primary button defaults to --vp-c-brand-3 (#0080cc, 4.38:1 on white);
+     use MITRE brand-1 (#005288, 8.2:1) so it meets WCAG AA/AAA contrast. */
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-bg: var(--vp-c-brand-1);
 
   /* VitePress-compatible variables for standalone use (Histoire, etc.)
      These mirror VitePress defaults so components work outside VitePress */
@@ -297,6 +302,12 @@
   position: relative;
   left: 50%;
   margin-left: -50vw;
+}
+
+/* VitePress github-light renders code comments in #6A737D (4.35:1 on #f6f6f7).
+   Darken comments in light mode to #59636e (5.7:1) to meet WCAG AA 4.5:1. */
+html:not(.dark) .vp-doc [class*='language-'] span[style*='--shiki-light:#6A737D'] {
+  --shiki-light: #59636e !important;
 }
 
 /* MITRE logo - white in dark mode, blue (original) in light mode */

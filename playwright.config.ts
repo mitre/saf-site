@@ -31,8 +31,9 @@ import { defineConfig, devices } from '@playwright/test'
  * Requires Pocketbase to be running, since the dev server's data loaders query
  * it at startup (see README "Development").
  */
-const PORT = 5173
-const baseURL = `http://localhost:${PORT}`
+const isPreview = Boolean(process.env.PLAYWRIGHT_PREVIEW)
+const PORT = isPreview ? 4173 : 5173
+const baseURL = isPreview ? `http://127.0.0.1:${PORT}` : `http://localhost:${PORT}`
 
 export default defineConfig({
   testDir: './e2e',
@@ -76,7 +77,12 @@ export default defineConfig({
   webServer: {
     // --strictPort so the server fails fast instead of silently moving to
     // another port (which would no longer match baseURL).
-    command: 'pnpm exec vitepress dev docs --port 5173 --strictPort',
+    // When PLAYWRIGHT_PREVIEW=1 (used by `pnpm test:e2e:ssr` and CI), serve the
+    // production SSR build so real hydration mismatches and asset bundling bugs
+    // are exercised in Chromium + WebKit.
+    command: isPreview
+      ? `pnpm exec vitepress preview docs --host 127.0.0.1 --port ${PORT} --strictPort`
+      : `pnpm exec vitepress dev docs --port ${PORT} --strictPort`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

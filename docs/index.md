@@ -227,7 +227,7 @@ const getStartedCards = [
       <div class="tool-card-pillars">
         <span class="pillar-label">Supports Capabilities:</span>
         <div class="pillar-icons-centered">
-          <a v-for="pillar in tool.pillars" :key="pillar" :href="withBase(`/framework/${pillar}`)" class="pillar-icon-link">
+          <a v-for="pillar in tool.pillars" :key="pillar" :href="withBase(`/framework/${pillar}`)" :aria-label="`${pillar.charAt(0).toUpperCase() + pillar.slice(1)} pillar`" class="pillar-icon-link">
             <PillarIcon :pillar="pillar" :size="48" />
           </a>
         </div>

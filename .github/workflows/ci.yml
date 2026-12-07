@@ -115,8 +115,11 @@ jobs:
       - name: Setup Pocketbase
         uses: ./.github/actions/setup-pocketbase
 
-      - name: Run E2E tests (both engines)
-        run: pnpm test:e2e
+      # Build the production SSR bundle and run E2E against `vitepress preview`
+      # so SSR hydration mismatches, production chunks, and built assets are
+      # verified on both Chromium and WebKit before merge.
+      - name: Run E2E tests against production SSR build (both engines)
+        run: pnpm test:e2e:ssr
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
