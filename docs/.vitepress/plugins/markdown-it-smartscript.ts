@@ -9,18 +9,41 @@
  * left untouched.
  */
 
-import type MarkdownIt from 'markdown-it'
-import type StateCore from 'markdown-it/lib/rules_core/state_core.mjs'
 import type { SmartScriptOptions } from '../lib/smart-script'
 import { smartScript } from '../lib/smart-script'
 
 export type { SmartScriptOptions }
 
+interface SmartScriptToken {
+  type: string
+  tag: string
+  nesting: -1 | 0 | 1
+  content: string
+  children: SmartScriptToken[] | null
+}
+
+interface SmartScriptCoreState {
+  tokens: SmartScriptToken[]
+}
+
+/**
+ * Minimal structural subset of a markdown-it instance used by this plugin.
+ * Compatible with both VitePress's bundled markdown-it 14 (`@types/markdown-it`)
+ * and direct `markdown-it` 15+ instances used in tests.
+ */
+export interface MarkdownItCorePluginHost {
+  core: {
+    ruler: {
+      after: (afterName: string, ruleName: string, fn: (state: SmartScriptCoreState) => void) => void
+    }
+  }
+}
+
 /**
  * Process inline tokens recursively, substituting in text tokens only.
  * code_inline tokens have their own type and are skipped.
  */
-function processInlineTokens(tokens: any[], options: SmartScriptOptions): void {
+function processInlineTokens(tokens: SmartScriptToken[], options: SmartScriptOptions): void {
   for (const token of tokens) {
     if (token.children && token.children.length > 0)
       processInlineTokens(token.children, options)
@@ -34,11 +57,11 @@ function processInlineTokens(tokens: any[], options: SmartScriptOptions): void {
 /**
  * markdown-it plugin
  */
-export function markdownItSmartScript(md: MarkdownIt, options: SmartScriptOptions = {}): void {
+export function markdownItSmartScript(md: MarkdownItCorePluginHost, options: SmartScriptOptions = {}): void {
   // Track whether we're inside a code block / fence (skip those).
   let inCodeBlock = false
 
-  md.core.ruler.after('inline', 'smartscript', (state: StateCore) => {
+  md.core.ruler.after('inline', 'smartscript', (state) => {
     const tokens = state.tokens
 
     for (let i = 0; i < tokens.length; i++) {
@@ -55,7 +78,5 @@ export function markdownItSmartScript(md: MarkdownIt, options: SmartScriptOption
       else if (token.nesting === -1 && (token.tag === 'code' || token.tag === 'pre'))
         inCodeBlock = false
     }
-
-    return true
   })
 }
