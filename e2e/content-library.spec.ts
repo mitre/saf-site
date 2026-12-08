@@ -100,6 +100,15 @@ test.describe('content detail pages', () => {
       errors.push(`console.error: ${msg.text()}`)
     })
 
+    // Stub third-party Osano consent script so its production-only CORS calls
+    // to consent.api.osano.com don't emit 403 noise on localhost.
+    await page.route('https://cmp.osano.com/**', route =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/javascript',
+        body: '',
+      }))
+
     await page.goto('/content/aws-cis', { waitUntil: 'load' })
 
     await expect(page.locator('h1.hero-title')).toContainText(/AWS CIS/i)

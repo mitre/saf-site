@@ -43,6 +43,15 @@ test.describe('console hygiene and valid anchor nesting', () => {
         pageErrors.push(err.message)
       })
 
+      // Stub third-party Osano consent script so its production-only CORS calls
+      // to consent.api.osano.com don't emit 403 noise on localhost.
+      await page.route('https://cmp.osano.com/**', route =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/javascript',
+          body: '',
+        }))
+
       const response = await page.goto(route, { waitUntil: 'load' })
       expect(response?.status(), `HTTP status for ${route}`).toBeLessThan(400)
 

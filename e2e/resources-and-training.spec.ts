@@ -9,6 +9,15 @@ test('HDF Schema Viewer loads schema JSON and switches sub-schema tabs', async (
   const pageErrors: string[] = []
   page.on('pageerror', err => pageErrors.push(err.message))
 
+  // Stub third-party Osano consent script so its production-only CORS calls
+  // to consent.api.osano.com don't emit 403 noise on localhost.
+  await page.route('https://cmp.osano.com/**', route =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: '',
+    }))
+
   await page.goto('/resources/schema', { waitUntil: 'networkidle' })
 
   // Wait for async fetch of /exec-json-schema.json and vue3-json-viewer mount
