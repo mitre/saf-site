@@ -12,7 +12,9 @@ const COMPONENTS_DIR = join(TEST_DIR, 'components')
 
 // Helper to create test component files
 function createTestComponent(name: string, content: string) {
-  const dir = join(COMPONENTS_DIR, name.includes('/') ? name.split('/').slice(0, -1).join('/') : '')
+  const dir = join(COMPONENTS_DIR, name.includes('/')
+    ? name.split('/').slice(0, -1).join('/')
+    : '')
   if (dir && !existsSync(dir)) {
     mkdirSync(dir, { recursive: true })
   }
@@ -20,7 +22,9 @@ function createTestComponent(name: string, content: string) {
 }
 
 function createTestStory(name: string, content: string) {
-  const dir = join(COMPONENTS_DIR, name.includes('/') ? name.split('/').slice(0, -1).join('/') : '')
+  const dir = join(COMPONENTS_DIR, name.includes('/')
+    ? name.split('/').slice(0, -1).join('/')
+    : '')
   if (dir && !existsSync(dir)) {
     mkdirSync(dir, { recursive: true })
   }
@@ -170,7 +174,13 @@ export interface ButtonProps {
   describe('markdown generation', () => {
     it('generates markdown in correct order', () => {
       // Test the order: Description → Usage → Props → Types
-      const sections = ['# Component', 'Description', '## Usage', '## Props', '## Types']
+      const sections = [
+        '# Component',
+        'Description',
+        '## Usage',
+        '## Props',
+        '## Types',
+      ]
       const markdown = sections.join('\n\n')
 
       const usageIndex = markdown.indexOf('## Usage')
@@ -183,8 +193,19 @@ export interface ButtonProps {
 
     it('generates props table with required indicator', () => {
       const props = [
-        { name: 'items', type: 'Array', required: true, description: 'List of items' },
-        { name: 'size', type: 'number', required: false, defaultValue: '48', description: 'Size in px' },
+        {
+          name: 'items',
+          type: 'Array',
+          required: true,
+          description: 'List of items',
+        },
+        {
+          name: 'size',
+          type: 'number',
+          required: false,
+          defaultValue: '48',
+          description: 'Size in px',
+        },
       ]
 
       const rows = props.map((p) => {

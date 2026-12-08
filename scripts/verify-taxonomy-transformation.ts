@@ -25,7 +25,10 @@ console.log('='.repeat(60))
 // Get all profiles
 const profiles = await pb.collection('profiles').getFullList()
 const hardeningProfiles = await pb.collection('hardening_profiles').getFullList()
-const allProfiles = [...profiles, ...hardeningProfiles]
+const allProfiles = [
+  ...profiles,
+  ...hardeningProfiles,
+]
 
 // Check coverage
 const withTargetType = allProfiles.filter(p => p.target_type).length

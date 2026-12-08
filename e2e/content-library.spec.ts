@@ -87,7 +87,9 @@ test.describe('content library browse and filtering', () => {
 test.describe('content detail pages', () => {
   test('validation detail page renders metadata, breadcrumb, and Shiki-highlighted README without errors', async ({ page, baseURL }) => {
     const errors: string[] = []
-    const appOrigin = baseURL ? new URL(baseURL).origin : ''
+    const appOrigin = baseURL
+      ? new URL(baseURL).origin
+      : ''
     page.on('pageerror', err => errors.push(`pageerror: ${err.message}`))
     page.on('console', (msg) => {
       if (msg.type() !== 'error')

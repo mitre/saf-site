@@ -31,7 +31,10 @@ describe('cardGrid', () => {
   })
 
   it('applies the column modifier class', () => {
-    const wrapper = mount(CardGrid, { props: { columns: 3 }, slots: cards })
+    const wrapper = mount(CardGrid, {
+      props: { columns: 3 },
+      slots: cards,
+    })
 
     expect(wrapper.find('ul').classes()).toContain('card-grid--cols-3')
   })

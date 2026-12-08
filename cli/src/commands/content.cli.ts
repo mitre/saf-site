@@ -127,8 +127,12 @@ export function parseAddArgs(raw: RawAddArgs): AddCommandArgs {
   return {
     githubUrl: raw.url || '',
     contentType: (raw.type as 'validation' | 'hardening') || 'validation',
-    fkNames: Object.keys(fkNames).length > 0 ? fkNames : undefined,
-    overrides: Object.keys(overrides).length > 0 ? overrides : undefined,
+    fkNames: Object.keys(fkNames).length > 0
+      ? fkNames
+      : undefined,
+    overrides: Object.keys(overrides).length > 0
+      ? overrides
+      : undefined,
     errors,
   }
 }
@@ -170,7 +174,9 @@ export function parseUpdateArgs(raw: RawUpdateArgs): UpdateCommandArgs {
 
   return {
     id: raw.id,
-    updates: Object.keys(updates).length > 0 ? updates : undefined,
+    updates: Object.keys(updates).length > 0
+      ? updates
+      : undefined,
     syncReadme: raw.syncReadme,
     errors,
   }
@@ -194,7 +200,9 @@ export function formatAddResult(result: PrepareAddResult, format: OutputFormat):
   }
 
   if (format === 'quiet') {
-    return result.success && result.content ? result.content.slug : ''
+    return result.success && result.content
+      ? result.content.slug
+      : ''
   }
 
   // Text format
@@ -252,7 +260,9 @@ export function formatUpdateResult(
   }
 
   if (format === 'quiet') {
-    return result.success && result.hasChanges ? id : ''
+    return result.success && result.hasChanges
+      ? id
+      : ''
   }
 
   // Text format
@@ -387,17 +397,27 @@ export function formatSyncResult(
   const counts = [
     `${summary.upToDate} up-to-date`,
     `${summary.drift} drift`,
-    `${summary.warnings} warning${summary.warnings === 1 ? '' : 's'}`,
-    `${summary.errors} error${summary.errors === 1 ? '' : 's'}`,
+    `${summary.warnings} warning${summary.warnings === 1
+      ? ''
+      : 's'}`,
+    `${summary.errors} error${summary.errors === 1
+      ? ''
+      : 's'}`,
   ].join(', ')
 
-  const lines = [table.toString(), '', `${summary.total} records: ${counts}`]
+  const lines = [
+    table.toString(),
+    '',
+    `${summary.total} records: ${counts}`,
+  ]
 
   if (dryRun) {
     lines.push(pc.yellow('Dry run \u2014 no changes were written'))
   }
   else if (summary.drift > 0) {
-    lines.push(pc.green(`Applied ${summary.applied} of ${summary.drift} drift update${summary.drift === 1 ? '' : 's'}`))
+    lines.push(pc.green(`Applied ${summary.applied} of ${summary.drift} drift update${summary.drift === 1
+      ? ''
+      : 's'}`))
   }
 
   return lines.join('\n')
@@ -440,7 +460,9 @@ export function formatDiscoverResult(
   for (const candidate of candidates) {
     table.push([
       `${candidate.name}\n${pc.dim(candidate.htmlUrl)}`,
-      candidate.pushedAt ? candidate.pushedAt.slice(0, 10) : '-',
+      candidate.pushedAt
+        ? candidate.pushedAt.slice(0, 10)
+        : '-',
       candidate.description || '-',
     ])
   }
@@ -448,6 +470,8 @@ export function formatDiscoverResult(
   return [
     table.toString(),
     '',
-    `${candidates.length} candidate${candidates.length === 1 ? '' : 's'} not present in Pocketbase (review and add with: saf-site content add <url>)`,
+    `${candidates.length} candidate${candidates.length === 1
+      ? ''
+      : 's'} not present in Pocketbase (review and add with: saf-site content add <url>)`,
   ].join('\n')
 }

@@ -26,7 +26,9 @@ test.describe('console hygiene and valid anchor nesting', () => {
     test(`${route} loads without console errors, page errors, or nested anchors`, async ({ page, baseURL }) => {
       const consoleErrors: string[] = []
       const pageErrors: string[] = []
-      const appOrigin = baseURL ? new URL(baseURL).origin : ''
+      const appOrigin = baseURL
+        ? new URL(baseURL).origin
+        : ''
 
       page.on('console', (msg) => {
         if (msg.type() !== 'error')

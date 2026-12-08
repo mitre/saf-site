@@ -137,7 +137,12 @@ describe('logoMarquee', () => {
   describe('sizing', () => {
     it('uses default size of 40', () => {
       const wrapper = mount(LogoMarquee, {
-        props: { items: [{ name: 'GitHub' }], repeat: 1 },
+        props: {
+          items: [
+            { name: 'GitHub' },
+          ],
+          repeat: 1,
+        },
       })
 
       const brandIcon = wrapper.findComponent({ name: 'BrandIcon' })
@@ -146,7 +151,13 @@ describe('logoMarquee', () => {
 
     it('passes custom size to BrandIcon', () => {
       const wrapper = mount(LogoMarquee, {
-        props: { items: [{ name: 'GitHub' }], size: 64, repeat: 1 },
+        props: {
+          items: [
+            { name: 'GitHub' },
+          ],
+          size: 64,
+          repeat: 1,
+        },
       })
 
       const brandIcon = wrapper.findComponent({ name: 'BrandIcon' })
@@ -156,7 +167,9 @@ describe('logoMarquee', () => {
     it('applies size to custom images', () => {
       const wrapper = mount(LogoMarquee, {
         props: {
-          items: [{ name: 'Custom', image: '/logo.png' }],
+          items: [
+            { name: 'Custom', image: '/logo.png' },
+          ],
           size: 56,
           repeat: 1,
         },
@@ -252,7 +265,12 @@ describe('logoMarquee', () => {
 
     it('respects reverse prop with alternating rows', () => {
       const wrapper = mount(LogoMarquee, {
-        props: { items: manyItems, rows: 3, reverse: true, repeat: 1 },
+        props: {
+          items: manyItems,
+          rows: 3,
+          reverse: true,
+          repeat: 1,
+        },
       })
 
       const rows = wrapper.findAll('.logo-marquee')
@@ -264,7 +282,12 @@ describe('logoMarquee', () => {
 
     it('can disable alternating direction', () => {
       const wrapper = mount(LogoMarquee, {
-        props: { items: manyItems, rows: 3, alternateDirection: false, repeat: 1 },
+        props: {
+          items: manyItems,
+          rows: 3,
+          alternateDirection: false,
+          repeat: 1,
+        },
       })
 
       const rows = wrapper.findAll('.logo-marquee')

@@ -55,8 +55,15 @@ function extractVueComponentText(src: string, relativePath: string): string {
   // Boost framework pillar pages with extra keyword signal
   if (relativePath.startsWith('framework/')) {
     const pillar = relativePath.replace('framework/', '').replace('.md', '')
-    if (['validate', 'harden', 'plan', 'normalize', 'visualize'].includes(pillar))
+    if ([
+      'validate',
+      'harden',
+      'plan',
+      'normalize',
+      'visualize',
+    ].includes(pillar)) {
       texts.push(`${pillar} SAF framework ${pillar}`)
+    }
   }
 
   return texts.join(' ')
@@ -99,7 +106,9 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+    ],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./theme', import.meta.url)),
@@ -112,15 +121,24 @@ export default defineConfig({
 
   head: [
     // head entries are not base-prefixed by VitePress; do it explicitly
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}icons/saf-logo.svg` }],
+    [
+      'link',
+      { rel: 'icon', type: 'image/svg+xml', href: `${base}icons/saf-logo.svg` },
+    ],
     // Osano cookie consent (required by MITRE Privacy - must be first script)
-    ['script', { src: 'https://cmp.osano.com/AzyhULTdPkqmy4aDN/f0e8e901-3feb-47c4-bd04-96df98c75dab/osano.js' }],
+    [
+      'script',
+      { src: 'https://cmp.osano.com/AzyhULTdPkqmy4aDN/f0e8e901-3feb-47c4-bd04-96df98c75dab/osano.js' },
+    ],
     // Hide Osano's default widget (we trigger via footer link instead)
     ['style', {}, '.osano-cm-widget{display: none;}'],
     // Google Analytics 4 (only when VITE_GA_ID is set)
     ...(process.env.VITE_GA_ID
       ? [
-          ['script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${process.env.VITE_GA_ID}` }] satisfies HeadConfig,
+          [
+            'script',
+            { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${process.env.VITE_GA_ID}` },
+          ] satisfies HeadConfig,
           ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${process.env.VITE_GA_ID}');`] satisfies HeadConfig,
         ]
       : []),

@@ -195,7 +195,9 @@ export async function prepareContentAdd(
     return {
       success: false,
       warnings: [],
-      errors: [`Failed to fetch repository: ${error instanceof Error ? error.message : 'Unknown error'}`],
+      errors: [`Failed to fetch repository: ${error instanceof Error
+        ? error.message
+        : 'Unknown error'}`],
     }
   }
 
@@ -459,7 +461,9 @@ export async function planContentSync(
   }
   catch (error) {
     plan.status = 'error'
-    plan.messages.push(error instanceof Error ? error.message : String(error))
+    plan.messages.push(error instanceof Error
+      ? error.message
+      : String(error))
     return plan
   }
 
@@ -539,7 +543,9 @@ export async function executeSyncPlans(
         }
         catch (error) {
           summary.errors++
-          plan.messages.push(`Write failed: ${error instanceof Error ? error.message : String(error)}`)
+          plan.messages.push(`Write failed: ${error instanceof Error
+            ? error.message
+            : String(error)}`)
         }
         break
       }
@@ -579,7 +585,9 @@ export function discoverContent(
     .filter(repo => DISCOVER_REPO_PATTERNS.some(pattern => pattern.test(repo.name)))
     .filter((repo) => {
       const parsed = parseGitHubUrl(repo.htmlUrl)
-      const key = parsed ? `${parsed.owner}/${parsed.repo}`.toLowerCase() : repo.name.toLowerCase()
+      const key = parsed
+        ? `${parsed.owner}/${parsed.repo}`.toLowerCase()
+        : repo.name.toLowerCase()
       return !existing.has(key)
     })
     .sort((a, b) => {

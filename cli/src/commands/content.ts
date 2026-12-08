@@ -93,7 +93,12 @@ contentCommand
       const records = await listContent({
         contentType: options.type,
         status: options.status,
-        expand: ['target', 'standard', 'technology', 'vendor'],
+        expand: [
+          'target',
+          'standard',
+          'technology',
+          'vendor',
+        ],
         sort: 'name', // Sort alphabetically (content collection has no created/updated fields)
       }, pb)
 
@@ -107,7 +112,9 @@ contentCommand
       }
     }
     catch (error) {
-      exitWithError(error instanceof Error ? error.message : 'Failed to list content', format)
+      exitWithError(error instanceof Error
+        ? error.message
+        : 'Failed to list content', format)
     }
   })
 
@@ -162,7 +169,9 @@ contentCommand
       }
     }
     catch (error) {
-      exitWithError(error instanceof Error ? error.message : 'Failed to show content', format)
+      exitWithError(error instanceof Error
+        ? error.message
+        : 'Failed to show content', format)
     }
   })
 
@@ -276,7 +285,9 @@ async function addNonInteractive(url: string, options: Record<string, any>) {
         success: false,
         content: result.content,
         warnings: result.warnings,
-        errors: [String(error)],
+        errors: [
+          String(error),
+        ],
       }, null, 2))
     }
     else {
@@ -336,7 +347,9 @@ async function addInteractive(urlArg: string | undefined, options: Record<string
   }
   catch (error) {
     s.stop('Failed to fetch repository')
-    p.cancel(error instanceof Error ? error.message : 'Unknown error')
+    p.cancel(error instanceof Error
+      ? error.message
+      : 'Unknown error')
     process.exit(1)
   }
 
@@ -351,8 +364,12 @@ async function addInteractive(urlArg: string | undefined, options: Record<string
       `${pc.bold('Repository:')} ${repoInfo.fullName}`,
       `${pc.bold('Description:')} ${repoInfo.description || 'N/A'}`,
       `${pc.bold('License:')} ${repoInfo.license || 'N/A'}`,
-      inspecProfile ? `${pc.bold('InSpec Version:')} ${inspecProfile.version || 'N/A'}` : '',
-      inspecProfile ? `${pc.bold('Profile Name:')} ${inspecProfile.name}` : '',
+      inspecProfile
+        ? `${pc.bold('InSpec Version:')} ${inspecProfile.version || 'N/A'}`
+        : '',
+      inspecProfile
+        ? `${pc.bold('Profile Name:')} ${inspecProfile.name}`
+        : '',
     ].filter(Boolean).join('\n'),
     'Fetched Info',
   )
@@ -381,7 +398,9 @@ async function addInteractive(urlArg: string | undefined, options: Record<string
   const name = await p.text({
     message: 'Name:',
     initialValue: defaultName,
-    validate: v => !v ? 'Name is required' : undefined,
+    validate: v => !v
+      ? 'Name is required'
+      : undefined,
   })
   if (p.isCancel(name))
     process.exit(0)
@@ -389,7 +408,9 @@ async function addInteractive(urlArg: string | undefined, options: Record<string
   const slug = await p.text({
     message: 'Slug (URL-friendly):',
     initialValue: defaultSlug,
-    validate: v => !v ? 'Slug is required' : undefined,
+    validate: v => !v
+      ? 'Slug is required'
+      : undefined,
   })
   if (p.isCancel(slug))
     process.exit(0)
@@ -430,7 +451,9 @@ async function addInteractive(urlArg: string | undefined, options: Record<string
     process.exit(0)
 
   // Control count
-  let controlCount = readme ? extractControlCount(readme) : null
+  let controlCount = readme
+    ? extractControlCount(readme)
+    : null
   const controlCountInput = await p.text({
     message: 'Control count:',
     initialValue: controlCount?.toString() || '',
@@ -438,7 +461,9 @@ async function addInteractive(urlArg: string | undefined, options: Record<string
   })
   if (p.isCancel(controlCountInput))
     process.exit(0)
-  controlCount = controlCountInput ? Number.parseInt(controlCountInput, 10) : null
+  controlCount = controlCountInput
+    ? Number.parseInt(controlCountInput, 10)
+    : null
 
   // Confirm and create
   const shouldCreate = await p.confirm({
@@ -478,7 +503,9 @@ async function addInteractive(urlArg: string | undefined, options: Record<string
   }
   catch (error) {
     s.stop('Failed to create record')
-    console.error(pc.red(error instanceof Error ? error.message : 'Unknown error'))
+    console.error(pc.red(error instanceof Error
+      ? error.message
+      : 'Unknown error'))
     process.exit(1)
   }
 }
@@ -593,7 +620,9 @@ contentCommand
       }
     }
     catch (error) {
-      exitWithError(error instanceof Error ? error.message : String(error), format)
+      exitWithError(error instanceof Error
+        ? error.message
+        : String(error), format)
     }
   })
 
@@ -649,10 +678,14 @@ contentCommand
       }, { dryRun })
 
       console.log(formatSyncResult(plans, summary, format, dryRun))
-      process.exit(summary.errors > 0 ? 1 : 0)
+      process.exit(summary.errors > 0
+        ? 1
+        : 0)
     }
     catch (error) {
-      exitWithError(error instanceof Error ? error.message : String(error), format)
+      exitWithError(error instanceof Error
+        ? error.message
+        : String(error), format)
     }
   })
 
@@ -688,7 +721,9 @@ contentCommand
       process.exit(0)
     }
     catch (error) {
-      exitWithError(error instanceof Error ? error.message : String(error), format)
+      exitWithError(error instanceof Error
+        ? error.message
+        : String(error), format)
     }
   })
 
@@ -723,7 +758,9 @@ async function selectOrCreate(
   if (selected === '__new__') {
     const newName = await p.text({
       message: `Enter new ${label.toLowerCase()} name:`,
-      validate: v => !v ? 'Name is required' : undefined,
+      validate: v => !v
+        ? 'Name is required'
+        : undefined,
     })
 
     if (p.isCancel(newName))

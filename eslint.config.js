@@ -43,10 +43,13 @@ export default antfu({
     'vue/no-v-html': 'off',
 
     // Allow unused vars prefixed with _
-    'unused-imports/no-unused-vars': ['error', {
-      argsIgnorePattern: '^_',
-      varsIgnorePattern: '^_',
-    }],
+    'unused-imports/no-unused-vars': [
+      'error',
+      {
+        argsIgnorePattern: '^_',
+        varsIgnorePattern: '^_',
+      },
+    ],
   },
 }, {
   // CLI tools and scripts use process/Buffer globals - this is standard Node.js practice
@@ -62,6 +65,13 @@ export default antfu({
   rules: {
     // Accept a `for`/id association (the rule's default also demands the label
     // physically nest the control, which is stricter than WCAG requires).
-    'vuejs-accessibility/label-has-for': ['error', { required: { some: ['nesting', 'id'] } }],
+    'vuejs-accessibility/label-has-for': [
+      'error',
+      {
+        required: {
+          some: ['nesting', 'id'],
+        },
+      },
+    ],
   },
 })

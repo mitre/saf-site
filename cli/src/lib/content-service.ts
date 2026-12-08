@@ -94,7 +94,9 @@ export function buildContentFromRepo(repoData: RepoData): CreateContentInput {
   const description = inspecProfile?.summary || repoInfo.description || undefined
 
   // Extract control count from README
-  const controlCount = readme ? extractControlCount(readme) : undefined
+  const controlCount = readme
+    ? extractControlCount(readme)
+    : undefined
 
   // Get license from inspec.yml or repo
   const license = inspecProfile?.license || repoInfo.license || undefined

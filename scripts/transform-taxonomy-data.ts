@@ -493,4 +493,6 @@ else {
   console.log('Next: Phase 3 - Verification and export')
 }
 
-process.exit(totalUnmatched > 0 ? 1 : 0)
+process.exit(totalUnmatched > 0
+  ? 1
+  : 0)

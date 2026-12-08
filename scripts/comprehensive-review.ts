@@ -14,7 +14,10 @@ console.log('='.repeat(80))
 // Group by category
 const byCategory = new Map<string, any[]>()
 
-;[...profiles, ...hardening].forEach((p) => {
+;[
+  ...profiles,
+  ...hardening,
+].forEach((p) => {
   const category = p.category || 'UNCATEGORIZED'
   if (!byCategory.has(category)) {
     byCategory.set(category, [])

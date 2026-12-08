@@ -79,8 +79,23 @@ test.describe('full-page axe-core WCAG 2.1 A/AA checks', () => {
         const axe = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: Array<{ id: string, impact: string, help: string, nodes: Array<{ target: string[] }> }> }> } }).axe
         // Exclude third-party embeds (Osano cookie banner, YouTube iframes) that we do not control.
         const results = await axe.run(
-          { exclude: [['.osano-cm-window'], ['iframe']] },
-          { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } },
+          {
+            exclude: [
+              ['.osano-cm-window'],
+              ['iframe'],
+            ],
+          },
+          {
+            runOnly: {
+              type: 'tag',
+              values: [
+                'wcag2a',
+                'wcag2aa',
+                'wcag21a',
+                'wcag21aa',
+              ],
+            },
+          },
         )
         return results.violations
           .filter(v => v.impact === 'critical' || v.impact === 'serious')

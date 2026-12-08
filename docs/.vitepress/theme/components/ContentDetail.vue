@@ -25,7 +25,17 @@ const readmeHighlighted = ref('')
 async function createMarkedWithShiki() {
   const highlighter = await createHighlighter({
     themes: ['github-dark', 'github-light'],
-    langs: ['bash', 'shell', 'yaml', 'ruby', 'json', 'javascript', 'typescript', 'python', 'text'],
+    langs: [
+      'bash',
+      'shell',
+      'yaml',
+      'ruby',
+      'json',
+      'javascript',
+      'typescript',
+      'python',
+      'text',
+    ],
   })
 
   const markedInstance = new Marked()
@@ -37,7 +47,9 @@ async function createMarkedWithShiki() {
         const code = token.text
         try {
           // Use lang if supported, fallback to text
-          const supportedLang = highlighter.getLoadedLanguages().includes(lang) ? lang : 'text'
+          const supportedLang = highlighter.getLoadedLanguages().includes(lang)
+            ? lang
+            : 'text'
           return highlighter.codeToHtml(code, {
             lang: supportedLang,
             theme: 'github-dark',
@@ -99,7 +111,13 @@ onMounted(async () => {
 })
 
 // Use pillar field from data, fallback to content_type derivation
-const validPillars: PillarType[] = ['validate', 'harden', 'plan', 'normalize', 'visualize']
+const validPillars: PillarType[] = [
+  'validate',
+  'harden',
+  'plan',
+  'normalize',
+  'visualize',
+]
 const pillar = computed<PillarType>(() => {
   const p = props.content.pillar
   if (p && validPillars.includes(p as PillarType)) {
@@ -143,8 +161,12 @@ const metadataItems = computed(() => {
         }),
     createMetadataItem('Tech', props.content.technology_name, { filterParam: 'technology' }),
     createMetadataItem('Status', props.content.status),
-    isLibrary.value ? undefined : createMetadataItem('Profile', formattedProfileVersion.value),
-    isLibrary.value ? undefined : createMetadataItem('Controls', props.content.control_count),
+    isLibrary.value
+      ? undefined
+      : createMetadataItem('Profile', formattedProfileVersion.value),
+    isLibrary.value
+      ? undefined
+      : createMetadataItem('Controls', props.content.control_count),
     createMetadataItem('Packages', packagesLabel.value),
     createMetadataItem('Vendor', props.content.vendor_name, { filterParam: 'vendor' }),
     createMetadataItem('Maintainer', props.content.maintainer_name),
