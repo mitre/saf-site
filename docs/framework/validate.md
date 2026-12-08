@@ -6,7 +6,7 @@ wideLayout: true
 ---
 
 <script setup>
-import { TestTube2, Repeat2, Zap } from 'lucide-vue-next'
+import { TestTube2, Repeat2, Zap } from '@lucide/vue'
 import PillarIcon from '../.vitepress/theme/components/icons/PillarIcon.vue'
 
 const validateTools = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BarChart3, ClipboardList, Hammer, RefreshCw, Shield } from 'lucide-vue-next'
+import { BarChart3, ClipboardList, Hammer, RefreshCw, Shield } from '@lucide/vue'
 import FeatureList from './FeatureList.vue'
 
 const features = [

@@ -10,7 +10,7 @@ import { withBase } from 'vitepress'
 import { computed } from 'vue'
 
 export interface FeatureItemProps {
-  /** Lucide icon component (e.g., Shield from lucide-vue-next) */
+  /** Lucide icon component (e.g., Shield from @lucide/vue) */
   icon?: Component
   /** Feature title */
   title: string

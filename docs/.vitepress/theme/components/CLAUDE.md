@@ -231,7 +231,7 @@ pnpm story:build   # Build static stories
 ### Lucide Icons (UI)
 ```vue
 <script setup>
-import { Shield, Hammer, BarChart } from 'lucide-vue-next'
+import { Shield, Hammer, BarChart } from '@lucide/vue'
 </script>
 ```
 - Use for UI icons (actions, indicators)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight, Loader2, Mail } from 'lucide-vue-next'
+import { ChevronRight, Loader2, Mail } from '@lucide/vue'
 import { Button } from '.'
 </script>
 

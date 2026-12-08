@@ -6,7 +6,7 @@ wideLayout: true
 ---
 
 <script setup>
-import { RefreshCw, ArrowLeftRight, Database, GitCompare, TrendingUp, CheckCircle, Handshake, ListCheck } from 'lucide-vue-next'
+import { RefreshCw, ArrowLeftRight, Database, GitCompare, TrendingUp, CheckCircle, Handshake, ListCheck } from '@lucide/vue'
 import PillarIcon from '../.vitepress/theme/components/icons/PillarIcon.vue'
 
 const normalizeTools = [
