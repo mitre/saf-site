@@ -81,6 +81,8 @@ jobs:
         run: pnpm --filter @saf-site/cli lint:check
 
       - name: CLI Test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm --filter @saf-site/cli test:run
 
   e2e:

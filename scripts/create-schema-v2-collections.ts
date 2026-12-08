@@ -35,35 +35,94 @@ async function main() {
 
   // Capabilities
   collectionIds.capabilities = await createCollection('v2_capabilities', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'icon', type: 'text', options: { max: 100 } },
-    { name: 'color', type: 'text', options: { max: 50 } },
-    { name: 'sort_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'icon',
+      type: 'text',
+      options: { max: 100 },
+    },
+    {
+      name: 'color',
+      type: 'text',
+      options: { max: 50 },
+    },
+    {
+      name: 'sort_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['name', 'slug'],
   })
 
   // Categories
   collectionIds.categories = await createCollection('v2_categories', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'icon', type: 'text', options: { max: 100 } },
-    { name: 'sort_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'icon',
+      type: 'text',
+      options: { max: 100 },
+    },
+    {
+      name: 'sort_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['name', 'slug'],
   })
 
   // Organizations
   collectionIds.organizations = await createCollection('v2_organizations', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
     { name: 'website', type: 'url' },
     { name: 'logo', type: 'text' },
-    { name: 'org_type', type: 'select', values: ['vendor', 'government', 'community', 'standards_body'] },
+    {
+      name: 'org_type',
+      type: 'select',
+      values: [
+        'vendor',
+        'government',
+        'community',
+        'standards_body',
+      ],
+    },
   ], {
     unique: ['slug'],
     regular: ['org_type'],
@@ -71,12 +130,40 @@ async function main() {
 
   // Tags
   collectionIds.tags = await createCollection('v2_tags', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
-    { name: 'display_name', type: 'text', options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'display_name',
+      type: 'text',
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'tag_category', type: 'select', values: ['platform', 'compliance', 'feature', 'technology', 'other'] },
-    { name: 'badge_color', type: 'text', options: { max: 50 } },
+    {
+      name: 'tag_category',
+      type: 'select',
+      values: [
+        'platform',
+        'compliance',
+        'feature',
+        'technology',
+        'other',
+      ],
+    },
+    {
+      name: 'badge_color',
+      type: 'text',
+      options: { max: 50 },
+    },
   ], {
     unique: ['name', 'slug'],
     regular: ['tag_category'],
@@ -84,32 +171,86 @@ async function main() {
 
   // Tool Types
   collectionIds.tool_types = await createCollection('v2_tool_types', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'icon', type: 'text', options: { max: 100 } },
-    { name: 'sort_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'icon',
+      type: 'text',
+      options: { max: 100 },
+    },
+    {
+      name: 'sort_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['name', 'slug'],
   })
 
   // Distribution Types
   collectionIds.distribution_types = await createCollection('v2_distribution_types', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
-    { name: 'display_name', type: 'text', options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'display_name',
+      type: 'text',
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'icon', type: 'text', options: { max: 100 } },
-    { name: 'sort_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'icon',
+      type: 'text',
+      options: { max: 100 },
+    },
+    {
+      name: 'sort_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['name', 'slug'],
   })
 
   // Registries
   collectionIds.registries = await createCollection('v2_registries', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
-    { name: 'display_name', type: 'text', options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'display_name',
+      type: 'text',
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
     { name: 'website', type: 'url' },
     { name: 'logo', type: 'text' },
@@ -119,24 +260,68 @@ async function main() {
 
   // Resource Types (for course learning resources)
   collectionIds.resource_types = await createCollection('v2_resource_types', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
-    { name: 'display_name', type: 'text', options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'display_name',
+      type: 'text',
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'icon', type: 'text', options: { max: 100 } },
-    { name: 'sort_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'icon',
+      type: 'text',
+      options: { max: 100 },
+    },
+    {
+      name: 'sort_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['name', 'slug'],
   })
 
   // Media Types (for SAF media library)
   collectionIds.media_types = await createCollection('v2_media_types', [
-    { name: 'name', type: 'text', required: true, options: { max: 100 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
-    { name: 'display_name', type: 'text', options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
+    {
+      name: 'display_name',
+      type: 'text',
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'icon', type: 'text', options: { max: 100 } },
-    { name: 'sort_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'icon',
+      type: 'text',
+      options: { max: 100 },
+    },
+    {
+      name: 'sort_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['name', 'slug'],
   })
@@ -147,10 +332,25 @@ async function main() {
 
   // Teams (depends on organizations)
   collectionIds.teams = await createCollection('v2_teams', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'organization', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
+    {
+      name: 'organization',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
     { name: 'website', type: 'url' },
   ], {
     unique: ['slug'],
@@ -159,14 +359,42 @@ async function main() {
 
   // Standards (depends on organizations)
   collectionIds.standards = await createCollection('v2_standards', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'short_name', type: 'text', options: { max: 50 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'short_name',
+      type: 'text',
+      options: { max: 50 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
     { name: 'website', type: 'url' },
     { name: 'logo', type: 'text' },
-    { name: 'organization', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
-    { name: 'standard_type', type: 'select', values: ['regulatory', 'industry', 'government', 'vendor'] },
+    {
+      name: 'organization',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
+    {
+      name: 'standard_type',
+      type: 'select',
+      values: [
+        'regulatory',
+        'industry',
+        'government',
+        'vendor',
+      ],
+    },
   ], {
     unique: ['slug'],
     regular: ['organization', 'standard_type'],
@@ -174,13 +402,28 @@ async function main() {
 
   // Technologies (depends on organizations)
   collectionIds.technologies = await createCollection('v2_technologies', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
     { name: 'website', type: 'url' },
     { name: 'logo', type: 'text' },
     { name: 'github', type: 'url' },
-    { name: 'organization', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
+    {
+      name: 'organization',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
     { name: 'documentation_url', type: 'url' },
   ], {
     unique: ['slug'],
@@ -189,11 +432,31 @@ async function main() {
 
   // Targets (depends on categories, organizations)
   collectionIds.targets = await createCollection('v2_targets', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'category', type: 'relation', collectionId: collectionIds.categories, maxSelect: 1 },
-    { name: 'vendor', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
+    {
+      name: 'category',
+      type: 'relation',
+      collectionId: collectionIds.categories,
+      maxSelect: 1,
+    },
+    {
+      name: 'vendor',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
     { name: 'website', type: 'url' },
     { name: 'logo', type: 'text' },
   ], {
@@ -207,63 +470,187 @@ async function main() {
 
   // Content (unified profiles)
   collectionIds.content = await createCollection('v2_content', [
-    { name: 'name', type: 'text', required: true, options: { max: 300 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 150 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 300 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 150 },
+    },
     { name: 'description', type: 'text' },
     { name: 'long_description', type: 'text' },
-    { name: 'version', type: 'text', options: { max: 50, pattern: '^[0-9].*$' } }, // No "v" prefix - frontend adds it
+    {
+      name: 'version',
+      type: 'text',
+      options: { max: 50, pattern: '^[0-9].*$' },
+    }, // No "v" prefix - frontend adds it
 
     // Classification
-    { name: 'content_type', type: 'select', required: true, values: ['validation', 'hardening'] },
-    { name: 'status', type: 'select', values: ['active', 'beta', 'deprecated', 'draft'] },
+    {
+      name: 'content_type',
+      type: 'select',
+      required: true,
+      values: ['validation', 'hardening'],
+    },
+    {
+      name: 'status',
+      type: 'select',
+      values: [
+        'active',
+        'beta',
+        'deprecated',
+        'draft',
+      ],
+    },
 
     // Foreign Keys
-    { name: 'target', type: 'relation', collectionId: collectionIds.targets, maxSelect: 1 },
-    { name: 'standard', type: 'relation', collectionId: collectionIds.standards, maxSelect: 1 },
-    { name: 'technology', type: 'relation', collectionId: collectionIds.technologies, maxSelect: 1 },
-    { name: 'vendor', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
-    { name: 'maintainer', type: 'relation', collectionId: collectionIds.teams, maxSelect: 1 },
+    {
+      name: 'target',
+      type: 'relation',
+      collectionId: collectionIds.targets,
+      maxSelect: 1,
+    },
+    {
+      name: 'standard',
+      type: 'relation',
+      collectionId: collectionIds.standards,
+      maxSelect: 1,
+    },
+    {
+      name: 'technology',
+      type: 'relation',
+      collectionId: collectionIds.technologies,
+      maxSelect: 1,
+    },
+    {
+      name: 'vendor',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
+    {
+      name: 'maintainer',
+      type: 'relation',
+      collectionId: collectionIds.teams,
+      maxSelect: 1,
+    },
 
     // Links
     { name: 'github', type: 'url' },
     { name: 'documentation_url', type: 'url' },
 
     // Domain-specific (validation profiles)
-    { name: 'control_count', type: 'number', options: { min: 0 } },
-    { name: 'stig_id', type: 'text', options: { max: 50 } },
-    { name: 'benchmark_version', type: 'text', options: { max: 50 } },
+    {
+      name: 'control_count',
+      type: 'number',
+      options: { min: 0 },
+    },
+    {
+      name: 'stig_id',
+      type: 'text',
+      options: { max: 50 },
+    },
+    {
+      name: 'benchmark_version',
+      type: 'text',
+      options: { max: 50 },
+    },
 
     // Domain-specific (hardening)
-    { name: 'automation_level', type: 'select', values: ['full', 'partial', 'manual'] },
+    {
+      name: 'automation_level',
+      type: 'select',
+      values: ['full', 'partial', 'manual'],
+    },
 
     // Featured/Curation
     { name: 'is_featured', type: 'bool' },
-    { name: 'featured_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'featured_order',
+      type: 'number',
+      options: { min: 0 },
+    },
 
     // Metadata
-    { name: 'license', type: 'text', options: { max: 100 } },
+    {
+      name: 'license',
+      type: 'text',
+      options: { max: 100 },
+    },
     { name: 'release_date', type: 'date' },
     { name: 'deprecated_at', type: 'date' },
   ], {
     unique: ['slug'],
-    regular: ['content_type', 'status', 'target', 'standard', 'technology', 'vendor', 'maintainer', 'is_featured'],
+    regular: [
+      'content_type',
+      'status',
+      'target',
+      'standard',
+      'technology',
+      'vendor',
+      'maintainer',
+      'is_featured',
+    ],
   })
 
   // Tools
   collectionIds.tools = await createCollection('v2_tools', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
     { name: 'long_description', type: 'text' },
-    { name: 'version', type: 'text', options: { max: 50, pattern: '^[0-9].*$' } }, // No "v" prefix - frontend adds it
+    {
+      name: 'version',
+      type: 'text',
+      options: { max: 50, pattern: '^[0-9].*$' },
+    }, // No "v" prefix - frontend adds it
 
     // Classification
-    { name: 'tool_type', type: 'relation', collectionId: collectionIds.tool_types, maxSelect: 1 },
-    { name: 'status', type: 'select', values: ['active', 'beta', 'deprecated', 'draft'] },
+    {
+      name: 'tool_type',
+      type: 'relation',
+      collectionId: collectionIds.tool_types,
+      maxSelect: 1,
+    },
+    {
+      name: 'status',
+      type: 'select',
+      values: [
+        'active',
+        'beta',
+        'deprecated',
+        'draft',
+      ],
+    },
 
     // Foreign Keys
-    { name: 'organization', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
-    { name: 'technology', type: 'relation', collectionId: collectionIds.technologies, maxSelect: 1 },
+    {
+      name: 'organization',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
+    {
+      name: 'technology',
+      type: 'relation',
+      collectionId: collectionIds.technologies,
+      maxSelect: 1,
+    },
 
     // Links
     { name: 'website', type: 'url' },
@@ -277,29 +664,81 @@ async function main() {
 
     // Featured/Curation
     { name: 'is_featured', type: 'bool' },
-    { name: 'featured_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'featured_order',
+      type: 'number',
+      options: { min: 0 },
+    },
 
     // Metadata
-    { name: 'license', type: 'text', options: { max: 100 } },
+    {
+      name: 'license',
+      type: 'text',
+      options: { max: 100 },
+    },
   ], {
     unique: ['slug'],
-    regular: ['tool_type', 'status', 'organization', 'technology', 'is_featured'],
+    regular: [
+      'tool_type',
+      'status',
+      'organization',
+      'technology',
+      'is_featured',
+    ],
   })
 
   // Distributions
   collectionIds.distributions = await createCollection('v2_distributions', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
-    { name: 'version', type: 'text', options: { max: 50, pattern: '^[0-9].*$' } }, // No "v" prefix - frontend adds it
+    {
+      name: 'version',
+      type: 'text',
+      options: { max: 50, pattern: '^[0-9].*$' },
+    }, // No "v" prefix - frontend adds it
 
     // Classification
-    { name: 'status', type: 'select', values: ['active', 'beta', 'deprecated', 'draft'] },
+    {
+      name: 'status',
+      type: 'select',
+      values: [
+        'active',
+        'beta',
+        'deprecated',
+        'draft',
+      ],
+    },
 
     // Foreign Keys
-    { name: 'tool', type: 'relation', collectionId: collectionIds.tools, maxSelect: 1 },
-    { name: 'distribution_type', type: 'relation', collectionId: collectionIds.distribution_types, maxSelect: 1 },
-    { name: 'registry', type: 'relation', collectionId: collectionIds.registries, maxSelect: 1 },
+    {
+      name: 'tool',
+      type: 'relation',
+      collectionId: collectionIds.tools,
+      maxSelect: 1,
+    },
+    {
+      name: 'distribution_type',
+      type: 'relation',
+      collectionId: collectionIds.distribution_types,
+      maxSelect: 1,
+    },
+    {
+      name: 'registry',
+      type: 'relation',
+      collectionId: collectionIds.registries,
+      maxSelect: 1,
+    },
 
     // Links
     { name: 'registry_url', type: 'url' },
@@ -310,26 +749,72 @@ async function main() {
     { name: 'install_command', type: 'text' },
 
     // Metadata
-    { name: 'license', type: 'text', options: { max: 100 } },
+    {
+      name: 'license',
+      type: 'text',
+      options: { max: 100 },
+    },
   ], {
     unique: ['slug'],
-    regular: ['status', 'tool', 'distribution_type', 'registry'],
+    regular: [
+      'status',
+      'tool',
+      'distribution_type',
+      'registry',
+    ],
   })
 
   // Courses (training classes and educational content)
   collectionIds.courses = await createCollection('v2_courses', [
-    { name: 'name', type: 'text', required: true, options: { max: 200 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 100 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 100 },
+    },
     { name: 'description', type: 'text' },
     { name: 'long_description', type: 'text' },
 
     // Classification
-    { name: 'course_type', type: 'select', values: ['class', 'workshop', 'tutorial', 'webinar'] },
-    { name: 'level', type: 'select', values: ['beginner', 'intermediate', 'advanced'] },
-    { name: 'status', type: 'select', values: ['active', 'beta', 'deprecated', 'draft'] },
+    {
+      name: 'course_type',
+      type: 'select',
+      values: [
+        'class',
+        'workshop',
+        'tutorial',
+        'webinar',
+      ],
+    },
+    {
+      name: 'level',
+      type: 'select',
+      values: ['beginner', 'intermediate', 'advanced'],
+    },
+    {
+      name: 'status',
+      type: 'select',
+      values: [
+        'active',
+        'beta',
+        'deprecated',
+        'draft',
+      ],
+    },
 
     // Foreign Keys
-    { name: 'organization', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
+    {
+      name: 'organization',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
 
     // Links
     { name: 'website', type: 'url' },
@@ -338,9 +823,17 @@ async function main() {
     { name: 'logo', type: 'text' },
 
     // Duration & Pricing
-    { name: 'duration_minutes', type: 'number', options: { min: 0 } },
+    {
+      name: 'duration_minutes',
+      type: 'number',
+      options: { min: 0 },
+    },
     { name: 'is_free', type: 'bool' },
-    { name: 'price_usd', type: 'number', options: { min: 0 } },
+    {
+      name: 'price_usd',
+      type: 'number',
+      options: { min: 0 },
+    },
 
     // Audience
     { name: 'target_audience', type: 'text' },
@@ -350,120 +843,269 @@ async function main() {
 
     // Featured/Curation
     { name: 'is_featured', type: 'bool' },
-    { name: 'featured_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'featured_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['slug'],
-    regular: ['course_type', 'level', 'status', 'organization', 'is_featured'],
+    regular: [
+      'course_type',
+      'level',
+      'status',
+      'organization',
+      'is_featured',
+    ],
   })
 
   // Course Resources (learning materials for courses)
   collectionIds.course_resources = await createCollection('v2_course_resources', [
-    { name: 'title', type: 'text', required: true, options: { max: 200 } },
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+      options: { max: 200 },
+    },
     { name: 'description', type: 'text' },
     { name: 'url', type: 'url', required: true },
 
     // Foreign Keys
-    { name: 'course', type: 'relation', required: true, collectionId: collectionIds.courses, maxSelect: 1, cascadeDelete: true },
-    { name: 'resource_type', type: 'relation', required: true, collectionId: collectionIds.resource_types, maxSelect: 1 },
+    {
+      name: 'course',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.courses,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'resource_type',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.resource_types,
+      maxSelect: 1,
+    },
 
     // Display
-    { name: 'sort_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'sort_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     regular: ['course', 'resource_type'],
   })
 
   // Course Sessions (scheduled training dates - past and future)
   collectionIds.course_sessions = await createCollection('v2_course_sessions', [
-    { name: 'title', type: 'text', options: { max: 200 } }, // Optional override like "Spring 2026 Cohort"
+    {
+      name: 'title',
+      type: 'text',
+      options: { max: 200 },
+    }, // Optional override like "Spring 2026 Cohort"
 
     // Foreign Keys
-    { name: 'course', type: 'relation', required: true, collectionId: collectionIds.courses, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'course',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.courses,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
 
     // Schedule
     { name: 'start_date', type: 'date', required: true },
     { name: 'end_date', type: 'date' },
-    { name: 'timezone', type: 'text', options: { max: 50 } },
+    {
+      name: 'timezone',
+      type: 'text',
+      options: { max: 50 },
+    },
 
     // Location
-    { name: 'location_type', type: 'select', values: ['virtual', 'in_person', 'hybrid'] },
+    {
+      name: 'location_type',
+      type: 'select',
+      values: ['virtual', 'in_person', 'hybrid'],
+    },
     { name: 'location', type: 'text' }, // Room/venue or video platform
     { name: 'meeting_url', type: 'url' },
 
     // Capacity
-    { name: 'instructor', type: 'text', options: { max: 200 } },
-    { name: 'max_attendees', type: 'number', options: { min: 0 } },
+    {
+      name: 'instructor',
+      type: 'text',
+      options: { max: 200 },
+    },
+    {
+      name: 'max_attendees',
+      type: 'number',
+      options: { min: 0 },
+    },
 
     // Recording (YouTube or other)
     { name: 'recording_url', type: 'url' },
 
     // Status
-    { name: 'status', type: 'select', values: ['scheduled', 'in_progress', 'completed', 'cancelled'] },
+    {
+      name: 'status',
+      type: 'select',
+      values: [
+        'scheduled',
+        'in_progress',
+        'completed',
+        'cancelled',
+      ],
+    },
   ], {
-    regular: ['course', 'start_date', 'status', 'location_type'],
+    regular: [
+      'course',
+      'start_date',
+      'status',
+      'location_type',
+    ],
   })
 
   // Media (SAF media library - presentations, PDFs, videos, etc.)
   collectionIds.media = await createCollection('v2_media', [
-    { name: 'name', type: 'text', required: true, options: { max: 300 } },
-    { name: 'slug', type: 'text', required: true, options: { max: 150 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { max: 300 },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 150 },
+    },
     { name: 'description', type: 'text' },
 
     // Classification
-    { name: 'media_type', type: 'relation', required: true, collectionId: collectionIds.media_types, maxSelect: 1 },
+    {
+      name: 'media_type',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.media_types,
+      maxSelect: 1,
+    },
 
     // Author/Source
-    { name: 'author', type: 'text', options: { max: 200 } },
-    { name: 'organization', type: 'relation', collectionId: collectionIds.organizations, maxSelect: 1 },
+    {
+      name: 'author',
+      type: 'text',
+      options: { max: 200 },
+    },
+    {
+      name: 'organization',
+      type: 'relation',
+      collectionId: collectionIds.organizations,
+      maxSelect: 1,
+    },
     { name: 'published_at', type: 'date' },
 
     // Content - URL or File (one or both)
     { name: 'url', type: 'url' }, // External link (YouTube, SlideShare, etc.)
-    { name: 'file', type: 'file', options: { // Binary upload (PDF, PPT, etc.)
-      maxSelect: 1,
-      maxSize: 52428800, // 50MB
-    } },
-    { name: 'file_size', type: 'number', options: { min: 0 } },
-    { name: 'thumbnail', type: 'file', options: {
-      maxSelect: 1,
-      maxSize: 2097152, // 2MB
-      mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-    } },
+    {
+      name: 'file',
+      type: 'file',
+      options: { // Binary upload (PDF, PPT, etc.)
+        maxSelect: 1,
+        maxSize: 52428800, // 50MB
+      },
+    },
+    {
+      name: 'file_size',
+      type: 'number',
+      options: { min: 0 },
+    },
+    {
+      name: 'thumbnail',
+      type: 'file',
+      options: {
+        maxSelect: 1,
+        maxSize: 2097152, // 2MB
+        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+      },
+    },
 
     // Event context (optional - for conference talks, webinars)
-    { name: 'event_name', type: 'text', options: { max: 200 } },
+    {
+      name: 'event_name',
+      type: 'text',
+      options: { max: 200 },
+    },
     { name: 'event_date', type: 'date' },
 
     // Featured/Curation
     { name: 'is_featured', type: 'bool' },
-    { name: 'featured_order', type: 'number', options: { min: 0 } },
+    {
+      name: 'featured_order',
+      type: 'number',
+      options: { min: 0 },
+    },
   ], {
     unique: ['slug'],
-    regular: ['media_type', 'organization', 'published_at', 'is_featured'],
+    regular: [
+      'media_type',
+      'organization',
+      'published_at',
+      'is_featured',
+    ],
   })
 
   // Releases (version history - polymorphic)
   collectionIds.releases = await createCollection('v2_releases', [
-    { name: 'slug', type: 'text', required: true, options: { max: 150 } },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      options: { max: 150 },
+    },
 
     // Polymorphic reference
-    { name: 'entity_type', type: 'select', required: true, values: ['content', 'tool', 'distribution'] },
-    { name: 'entity_id', type: 'text', required: true, options: { max: 50 } },
+    {
+      name: 'entity_type',
+      type: 'select',
+      required: true,
+      values: ['content', 'tool', 'distribution'],
+    },
+    {
+      name: 'entity_id',
+      type: 'text',
+      required: true,
+      options: { max: 50 },
+    },
 
     // Version info
-    { name: 'version', type: 'text', required: true, options: { max: 50 } },
+    {
+      name: 'version',
+      type: 'text',
+      required: true,
+      options: { max: 50 },
+    },
     { name: 'release_date', type: 'date' },
     { name: 'release_notes', type: 'text' },
 
     // Download/verification
     { name: 'download_url', type: 'url' },
-    { name: 'sha256', type: 'text', options: { max: 64 } },
+    {
+      name: 'sha256',
+      type: 'text',
+      options: { max: 64 },
+    },
 
     // Status
     { name: 'is_latest', type: 'bool' },
   ], {
     unique: ['slug'],
     regular: ['entity_type', 'entity_id', 'is_latest'],
-    composite: [['entity_type', 'entity_id', 'is_latest']], // For "get latest" queries
+    composite: [
+      ['entity_type', 'entity_id', 'is_latest'],
+    ], // For "get latest" queries
   })
 
   // ========================================================================
@@ -472,97 +1114,270 @@ async function main() {
 
   // Content ↔ Capabilities
   await createCollection('v2_content_capabilities', [
-    { name: 'content', type: 'relation', required: true, collectionId: collectionIds.content, maxSelect: 1, cascadeDelete: true },
-    { name: 'capability', type: 'relation', required: true, collectionId: collectionIds.capabilities, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'content',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.content,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'capability',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.capabilities,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['content', 'capability'],
   })
 
   // Content ↔ Tags
   await createCollection('v2_content_tags', [
-    { name: 'content', type: 'relation', required: true, collectionId: collectionIds.content, maxSelect: 1, cascadeDelete: true },
-    { name: 'tag', type: 'relation', required: true, collectionId: collectionIds.tags, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'content',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.content,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'tag',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tags,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['content', 'tag'],
   })
 
   // Content ↔ Content (relationships)
   await createCollection('v2_content_relationships', [
-    { name: 'content', type: 'relation', required: true, collectionId: collectionIds.content, maxSelect: 1, cascadeDelete: true },
-    { name: 'related_content', type: 'relation', required: true, collectionId: collectionIds.content, maxSelect: 1, cascadeDelete: true },
-    { name: 'relationship_type', type: 'select', required: true, values: ['validates', 'hardens', 'complements'] },
+    {
+      name: 'content',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.content,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'related_content',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.content,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'relationship_type',
+      type: 'select',
+      required: true,
+      values: ['validates', 'hardens', 'complements'],
+    },
   ], {
     regular: ['content', 'related_content', 'relationship_type'],
   })
 
   // Tools ↔ Capabilities
   await createCollection('v2_tool_capabilities', [
-    { name: 'tool', type: 'relation', required: true, collectionId: collectionIds.tools, maxSelect: 1, cascadeDelete: true },
-    { name: 'capability', type: 'relation', required: true, collectionId: collectionIds.capabilities, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'tool',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tools,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'capability',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.capabilities,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['tool', 'capability'],
   })
 
   // Tools ↔ Tags
   await createCollection('v2_tool_tags', [
-    { name: 'tool', type: 'relation', required: true, collectionId: collectionIds.tools, maxSelect: 1, cascadeDelete: true },
-    { name: 'tag', type: 'relation', required: true, collectionId: collectionIds.tags, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'tool',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tools,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'tag',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tags,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['tool', 'tag'],
   })
 
   // Distributions ↔ Capabilities
   await createCollection('v2_distribution_capabilities', [
-    { name: 'distribution', type: 'relation', required: true, collectionId: collectionIds.distributions, maxSelect: 1, cascadeDelete: true },
-    { name: 'capability', type: 'relation', required: true, collectionId: collectionIds.capabilities, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'distribution',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.distributions,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'capability',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.capabilities,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['distribution', 'capability'],
   })
 
   // Distributions ↔ Tags
   await createCollection('v2_distribution_tags', [
-    { name: 'distribution', type: 'relation', required: true, collectionId: collectionIds.distributions, maxSelect: 1, cascadeDelete: true },
-    { name: 'tag', type: 'relation', required: true, collectionId: collectionIds.tags, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'distribution',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.distributions,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'tag',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tags,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['distribution', 'tag'],
   })
 
   // Courses ↔ Capabilities
   await createCollection('v2_course_capabilities', [
-    { name: 'course', type: 'relation', required: true, collectionId: collectionIds.courses, maxSelect: 1, cascadeDelete: true },
-    { name: 'capability', type: 'relation', required: true, collectionId: collectionIds.capabilities, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'course',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.courses,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'capability',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.capabilities,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['course', 'capability'],
   })
 
   // Courses ↔ Tools
   await createCollection('v2_course_tools', [
-    { name: 'course', type: 'relation', required: true, collectionId: collectionIds.courses, maxSelect: 1, cascadeDelete: true },
-    { name: 'tool', type: 'relation', required: true, collectionId: collectionIds.tools, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'course',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.courses,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'tool',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tools,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['course', 'tool'],
   })
 
   // Courses ↔ Tags
   await createCollection('v2_course_tags', [
-    { name: 'course', type: 'relation', required: true, collectionId: collectionIds.courses, maxSelect: 1, cascadeDelete: true },
-    { name: 'tag', type: 'relation', required: true, collectionId: collectionIds.tags, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'course',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.courses,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'tag',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tags,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['course', 'tag'],
   })
 
   // Media ↔ Capabilities
   await createCollection('v2_media_capabilities', [
-    { name: 'media', type: 'relation', required: true, collectionId: collectionIds.media, maxSelect: 1, cascadeDelete: true },
-    { name: 'capability', type: 'relation', required: true, collectionId: collectionIds.capabilities, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'media',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.media,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'capability',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.capabilities,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['media', 'capability'],
   })
 
   // Media ↔ Tags
   await createCollection('v2_media_tags', [
-    { name: 'media', type: 'relation', required: true, collectionId: collectionIds.media, maxSelect: 1, cascadeDelete: true },
-    { name: 'tag', type: 'relation', required: true, collectionId: collectionIds.tags, maxSelect: 1, cascadeDelete: true },
+    {
+      name: 'media',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.media,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
+    {
+      name: 'tag',
+      type: 'relation',
+      required: true,
+      collectionId: collectionIds.tags,
+      maxSelect: 1,
+      cascadeDelete: true,
+    },
   ], {
     regular: ['media', 'tag'],
   })

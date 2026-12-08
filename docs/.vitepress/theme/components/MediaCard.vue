@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { Download, FileText, Presentation, Video } from 'lucide-vue-next'
+import { Download, FileText, Presentation, Video } from '@lucide/vue'
 import { withBase } from 'vitepress'
 import { computed } from 'vue'
 

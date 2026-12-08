@@ -38,7 +38,12 @@ export const contentTypeSchema = z.enum(['validation', 'hardening']).meta({
 /**
  * Status enum schema
  */
-export const statusSchema = z.enum(['active', 'beta', 'deprecated', 'draft']).meta({
+export const statusSchema = z.enum([
+  'active',
+  'beta',
+  'deprecated',
+  'draft',
+]).meta({
   id: 'status',
   title: 'Publication Status',
   description: 'Lifecycle status: active (production-ready), beta (testing), deprecated (legacy), or draft (work-in-progress)',

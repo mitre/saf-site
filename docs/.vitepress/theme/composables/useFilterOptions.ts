@@ -13,7 +13,9 @@ export function useUniqueValues<T extends object>(
   fieldName: keyof T,
 ): ComputedRef<string[]> {
   return computed(() => {
-    const itemsArray = 'value' in items ? items.value : items
+    const itemsArray = 'value' in items
+      ? items.value
+      : items
     const unique = new Set<string>()
 
     itemsArray.forEach((item) => {
@@ -46,7 +48,9 @@ export function useStandardOptions<T extends { standard_name?: string, standard_
   items: Ref<T[]> | T[],
 ): ComputedRef<StandardOption[]> {
   return computed(() => {
-    const itemsArray = 'value' in items ? items.value : items
+    const itemsArray = 'value' in items
+      ? items.value
+      : items
     const standardsMap = new Map<string, string>()
 
     itemsArray.forEach((item) => {

@@ -6,7 +6,7 @@ wideLayout: true
 ---
 
 <script setup>
-import { BarChart3, Users, TrendingUp, FileText } from 'lucide-vue-next'
+import { BarChart3, Users, TrendingUp, FileText } from '@lucide/vue'
 import PillarIcon from '../.vitepress/theme/components/icons/PillarIcon.vue'
 
 const visualizeTools = [

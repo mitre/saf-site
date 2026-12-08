@@ -98,7 +98,9 @@ function isRowReversed(rowIndex: number): boolean {
     return props.reverse
   }
   // Alternate: even rows follow `reverse` prop, odd rows are opposite
-  return rowIndex % 2 === 0 ? props.reverse : !props.reverse
+  return rowIndex % 2 === 0
+    ? props.reverse
+    : !props.reverse
 }
 </script>
 

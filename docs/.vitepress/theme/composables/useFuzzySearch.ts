@@ -44,8 +44,12 @@ export function useFuzzySearch<T extends Record<string, unknown>>(
   options?: Partial<IFuseOptions<T>>,
 ): ComputedRef<T[]> {
   return computed(() => {
-    const itemsArray = 'value' in items ? items.value : items
-    const queryString = typeof query === 'string' ? query : query.value
+    const itemsArray = 'value' in items
+      ? items.value
+      : items
+    const queryString = typeof query === 'string'
+      ? query
+      : query.value
 
     // Return all items if no query
     if (!queryString || queryString.trim() === '') {

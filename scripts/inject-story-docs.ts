@@ -95,7 +95,10 @@ const scriptSetupHandler: ScriptHandler = (
     // Set tags (like @example)
     for (const [tagName, values] of Object.entries(tags)) {
       const existingTags = documentation.get('tags') || {}
-      existingTags[tagName] = values.map(v => ({ title: tagName, content: v.trim() }))
+      existingTags[tagName] = values.map(v => ({
+        title: tagName,
+        content: v.trim(),
+      }))
       documentation.set('tags', existingTags)
     }
   }
@@ -432,7 +435,9 @@ async function runOnce(checkOnly: boolean): Promise<number> {
   }
   else {
     console.log(`📊 Summary: ${updated} updated, ${skipped} skipped, ${errors} errors`)
-    return errors > 0 ? 1 : 0
+    return errors > 0
+      ? 1
+      : 0
   }
 }
 

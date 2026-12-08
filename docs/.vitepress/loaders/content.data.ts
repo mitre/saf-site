@@ -131,8 +131,12 @@ export default defineLoader({
         }
         else {
           // Fallback for records without primary_capability set
-          pillar = record.content_type === 'validation' ? 'validate' : 'harden'
-          pillarName = record.content_type === 'validation' ? 'Validate' : 'Harden'
+          pillar = record.content_type === 'validation'
+            ? 'validate'
+            : 'harden'
+          pillarName = record.content_type === 'validation'
+            ? 'Validate'
+            : 'Harden'
         }
 
         // Parse packages JSON (libraries only)

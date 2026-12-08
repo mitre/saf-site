@@ -45,7 +45,9 @@ export function hasFileExtension(path: string): boolean {
  * Prefix a root-relative redirect target with the deployment base
  */
 export function resolveTarget(to: string, base: string): string {
-  return to.startsWith('/') ? base + to.slice(1) : to
+  return to.startsWith('/')
+    ? base + to.slice(1)
+    : to
 }
 
 function metaRefreshHtml(target: string): string {

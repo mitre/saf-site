@@ -261,7 +261,12 @@ describe('content TUI - List', { timeout: TUI_TIMEOUT }, () => {
   })
 
   it('filters by type', async () => {
-    const cli = createCliTest(['content', 'list', '--type', 'validation'])
+    const cli = createCliTest([
+      'content',
+      'list',
+      '--type',
+      'validation',
+    ])
 
     await cli.run()
     const exitCode = await cli.waitForExit()
@@ -282,7 +287,13 @@ describe('content TUI - Show', { timeout: TUI_TIMEOUT }, () => {
 
   beforeAll(async () => {
     // Get a content ID for testing
-    const cli = createCliTest(['content', 'list', '--quiet', '--limit', '1'])
+    const cli = createCliTest([
+      'content',
+      'list',
+      '--quiet',
+      '--limit',
+      '1',
+    ])
     await cli.run()
     await cli.waitForExit()
     testContentId = getFirstContentLine(cli.getOutput())
@@ -339,7 +350,13 @@ describe('content TUI - Update', { timeout: TUI_TIMEOUT }, () => {
 
   it('shows no changes when nothing specified', async () => {
     // First get a content ID
-    const listCli = createCliTest(['content', 'list', '--quiet', '--limit', '1'])
+    const listCli = createCliTest([
+      'content',
+      'list',
+      '--quiet',
+      '--limit',
+      '1',
+    ])
     await listCli.run()
     await listCli.waitForExit()
     const contentId = getFirstContentLine(listCli.getOutput())
@@ -349,7 +366,14 @@ describe('content TUI - Update', { timeout: TUI_TIMEOUT }, () => {
       return
     }
 
-    const cli = createCliTest(['content', 'update', contentId, '--set-version', '1.0.0', '--yes'])
+    const cli = createCliTest([
+      'content',
+      'update',
+      contentId,
+      '--set-version',
+      '1.0.0',
+      '--yes',
+    ])
 
     await cli.run()
     const exitCode = await cli.waitForExit()

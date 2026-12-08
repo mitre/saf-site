@@ -5,7 +5,7 @@ aside: false
 ---
 
 <script setup>
-import { Grid3X3, Play, Layout, Box, FileCode, Package, Layers, Code2, Filter, Eye } from 'lucide-vue-next'
+import { Grid3X3, Play, Layout, Box, FileCode, Package, Layers, Code2, Filter, Eye } from '@lucide/vue'
 </script>
 
 # Component Library

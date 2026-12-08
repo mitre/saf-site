@@ -43,7 +43,9 @@ function createMockInspecProfile(overrides: Partial<InspecProfile> = {}): Inspec
     license: 'Apache-2.0',
     summary: 'InSpec validation profile for RHEL 9 STIG',
     version: '1.2.0',
-    supports: [{ 'platform-name': 'redhat', 'release': '9' }],
+    supports: [
+      { 'platform-name': 'redhat', 'release': '9' },
+    ],
     ...overrides,
   }
 }

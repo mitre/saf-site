@@ -33,7 +33,9 @@ import { defineConfig, devices } from '@playwright/test'
  */
 const isPreview = Boolean(process.env.PLAYWRIGHT_PREVIEW)
 const PORT = isPreview ? 4173 : 5173
-const baseURL = isPreview ? `http://127.0.0.1:${PORT}` : `http://localhost:${PORT}`
+const baseURL = isPreview
+  ? `http://127.0.0.1:${PORT}`
+  : `http://localhost:${PORT}`
 
 export default defineConfig({
   testDir: './e2e',

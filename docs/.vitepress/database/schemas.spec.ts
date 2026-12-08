@@ -87,9 +87,19 @@ describe('organizationSchema', () => {
   })
 
   it('accepts valid orgType values', () => {
-    const orgTypes = ['vendor', 'government', 'community', 'standards_body']
+    const orgTypes = [
+      'vendor',
+      'government',
+      'community',
+      'standards_body',
+    ]
     for (const orgType of orgTypes) {
-      const org = { id: 'org_test', name: 'Test', slug: 'test', orgType }
+      const org = {
+        id: 'org_test',
+        name: 'Test',
+        slug: 'test',
+        orgType,
+      }
       const result = organizationSchema.safeParse(org)
       expect(result.success).toBe(true)
     }
@@ -192,7 +202,12 @@ describe('standardSchema', () => {
   it('accepts valid standardType values', () => {
     const types = ['regulatory', 'industry', 'government']
     for (const standardType of types) {
-      const std = { id: 'std_test', name: 'Test', slug: 'test', standardType }
+      const std = {
+        id: 'std_test',
+        name: 'Test',
+        slug: 'test',
+        standardType,
+      }
       const result = standardSchema.safeParse(std)
       expect(result.success).toBe(true)
     }
@@ -302,9 +317,19 @@ describe('tagSchema', () => {
   })
 
   it('accepts valid tagCategory values', () => {
-    const categories = ['platform', 'compliance', 'feature', 'technology']
+    const categories = [
+      'platform',
+      'compliance',
+      'feature',
+      'technology',
+    ]
     for (const tagCategory of categories) {
-      const tag = { id: 'tag_test', name: 'test', slug: 'test', tagCategory }
+      const tag = {
+        id: 'tag_test',
+        name: 'test',
+        slug: 'test',
+        tagCategory,
+      }
       const result = tagSchema.safeParse(tag)
       expect(result.success).toBe(true)
     }

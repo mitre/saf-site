@@ -87,7 +87,9 @@ test.describe('content library browse and filtering', () => {
 test.describe('content detail pages', () => {
   test('validation detail page renders metadata, breadcrumb, and Shiki-highlighted README without errors', async ({ page, baseURL }) => {
     const errors: string[] = []
-    const appOrigin = baseURL ? new URL(baseURL).origin : ''
+    const appOrigin = baseURL
+      ? new URL(baseURL).origin
+      : ''
     page.on('pageerror', err => errors.push(`pageerror: ${err.message}`))
     page.on('console', (msg) => {
       if (msg.type() !== 'error')
@@ -97,6 +99,15 @@ test.describe('content detail pages', () => {
         return
       errors.push(`console.error: ${msg.text()}`)
     })
+
+    // Stub third-party Osano consent script so its production-only CORS calls
+    // to consent.api.osano.com don't emit 403 noise on localhost.
+    await page.route('https://cmp.osano.com/**', route =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/javascript',
+        body: '',
+      }))
 
     await page.goto('/content/aws-cis', { waitUntil: 'load' })
 

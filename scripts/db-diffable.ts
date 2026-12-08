@@ -56,10 +56,14 @@ function toJsonValue(value: unknown): unknown {
 }
 
 export function dump(dbPath: string, outDir: string, options: { quiet?: boolean, exclude?: string[], excludeRows?: string[], excludeWhere?: Record<string, string>, tables?: string[] } = {}): number {
-  const log = options.quiet ? () => {} : console.log
+  const log = options.quiet
+    ? () => {}
+    : console.log
   const excludeSet = new Set(options.exclude || [])
   const excludeRowsSet = new Set(options.excludeRows || [])
-  const tablesSet = options.tables ? new Set(options.tables) : null
+  const tablesSet = options.tables
+    ? new Set(options.tables)
+    : null
 
   if (!existsSync(dbPath)) {
     console.error(`Error: Database not found: ${dbPath}`)
@@ -153,7 +157,9 @@ export function dump(dbPath: string, outDir: string, options: { quiet?: boolean,
 }
 
 export function load(dbPath: string, srcDir: string, options: { replace?: boolean, quiet?: boolean } = {}): number {
-  const log = options.quiet ? () => {} : console.log
+  const log = options.quiet
+    ? () => {}
+    : console.log
 
   if (!existsSync(srcDir)) {
     console.error(`Error: Source directory not found: ${srcDir}`)
@@ -390,7 +396,17 @@ Examples:
       console.error('Error: dump requires <database.db> <output-dir>')
       process.exit(1)
     }
-    exitCode = dump(dbPath, dirPath, { exclude: excludeArgs.length > 0 ? excludeArgs : undefined, excludeRows: excludeRowsArgs.length > 0 ? excludeRowsArgs : undefined, excludeWhere: Object.keys(excludeWhereArgs).length > 0 ? excludeWhereArgs : undefined })
+    exitCode = dump(dbPath, dirPath, {
+      exclude: excludeArgs.length > 0
+        ? excludeArgs
+        : undefined,
+      excludeRows: excludeRowsArgs.length > 0
+        ? excludeRowsArgs
+        : undefined,
+      excludeWhere: Object.keys(excludeWhereArgs).length > 0
+        ? excludeWhereArgs
+        : undefined,
+    })
   }
   else if (command === 'load') {
     const dbPath = args[1]

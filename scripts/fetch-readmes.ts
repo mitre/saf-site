@@ -20,7 +20,13 @@ const ADMIN_EMAIL = process.env.POCKETBASE_ADMIN_EMAIL || 'admin@localhost.com'
 const ADMIN_PASSWORD = process.env.POCKETBASE_ADMIN_PASSWORD || 'testpassword123'
 
 // README filename variants to try
-const README_VARIANTS = ['README.md', 'README', 'README.rst', 'README.markdown', 'readme.md']
+const README_VARIANTS = [
+  'README.md',
+  'README',
+  'README.rst',
+  'README.markdown',
+  'readme.md',
+]
 
 // Branches to try
 const BRANCHES = ['main', 'master']
@@ -84,7 +90,10 @@ function parseGitHubUrl(url: string): ParsedGitHubUrl | null {
   const simpleMatch = url.match(SIMPLE_REPO_URL_REGEX)
   if (simpleMatch) {
     const [, owner, repo] = simpleMatch
-    return { owner, repo: repo.replace(GIT_SUFFIX_REGEX, '') }
+    return {
+      owner,
+      repo: repo.replace(GIT_SUFFIX_REGEX, ''),
+    }
   }
 
   return null
@@ -94,7 +103,9 @@ function parseGitHubUrl(url: string): ParsedGitHubUrl | null {
  * Build raw.githubusercontent.com URL
  */
 function buildRawUrl(parsed: ParsedGitHubUrl, branch: string, filename: string): string {
-  const basePath = parsed.path ? `${parsed.path}/` : ''
+  const basePath = parsed.path
+    ? `${parsed.path}/`
+    : ''
   return `https://raw.githubusercontent.com/${parsed.owner}/${parsed.repo}/${branch}/${basePath}${filename}`
 }
 
@@ -163,7 +174,12 @@ async function fetchReadme(githubUrl: string): Promise<{ url: string, content: s
   }
 
   // Determine branches to try
-  const branchesToTry = parsed.branch ? [parsed.branch, ...BRANCHES.filter(b => b !== parsed.branch)] : BRANCHES
+  const branchesToTry = parsed.branch
+    ? [
+        parsed.branch,
+        ...BRANCHES.filter(b => b !== parsed.branch),
+      ]
+    : BRANCHES
 
   // Try each branch and filename combination
   for (const branch of branchesToTry) {
@@ -194,7 +210,9 @@ async function main() {
   const force = args.includes('--force') // Re-fetch even if already populated
   const refsOnly = args.includes('--refs-only') // Only populate reference_url
   const limitIndex = args.indexOf('--limit')
-  const limit = limitIndex !== -1 ? Number.parseInt(args[limitIndex + 1], 10) : undefined
+  const limit = limitIndex !== -1
+    ? Number.parseInt(args[limitIndex + 1], 10)
+    : undefined
 
   console.log(`🚀 Content Population Script`)
   console.log(`   Pocketbase: ${POCKETBASE_URL}`)
@@ -324,7 +342,9 @@ async function main() {
     }
 
     if (dryRun) {
-      const refNote = updateData.reference_url ? ` + ref` : ''
+      const refNote = updateData.reference_url
+        ? ` + ref`
+        : ''
       console.log(`✅ Would update (${result.content.length} chars${refNote})`)
       updated++
       continue
@@ -333,7 +353,9 @@ async function main() {
     // Update record
     try {
       await pb.collection('content').update(record.id, updateData)
-      const refNote = updateData.reference_url ? ` + ref` : ''
+      const refNote = updateData.reference_url
+        ? ` + ref`
+        : ''
       console.log(`✅ Updated (${result.content.length} chars${refNote})`)
       updated++
     }

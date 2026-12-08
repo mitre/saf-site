@@ -4,7 +4,9 @@ import ContentFilters from './ContentFilters.vue'
 
 describe('contentFilters accessibility', () => {
   it('programmatically associates the Search label with its input', () => {
-    const wrapper = mount(ContentFilters, { props: { items: [] } })
+    const wrapper = mount(ContentFilters, {
+      props: { items: [] },
+    })
 
     const searchLabel = wrapper
       .findAll('label.filter-label')

@@ -370,7 +370,13 @@ describe('content CLI E2E - Live', () => {
   describe('content show', () => {
     it('shows content details with --json', async () => {
       // First get a content ID
-      const listResult = await runCli(['content', 'list', '--quiet', '--limit', '1'])
+      const listResult = await runCli([
+        'content',
+        'list',
+        '--quiet',
+        '--limit',
+        '1',
+      ])
 
       if (listResult.exitCode === 0 && listResult.stdout.trim()) {
         const contentId = listResult.stdout.trim().split('\n')[0]
