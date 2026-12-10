@@ -215,22 +215,24 @@ const getStartedCards = [
   </template>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <a v-for="tool in toolset" :key="tool.name" :href="withBase(tool.href)" class="tool-card">
+    <div v-for="tool in toolset" :key="tool.name" class="tool-card">
       <div class="tool-card-header">
         <BrandIcon v-if="tool.icon !== 'content'" :name="tool.icon" :size="40" decorative />
         <BookText v-else :size="40" class="text-[--vp-c-brand-1]" />
-        <h3 class="tool-card-title">{{ tool.name }}</h3>
+        <h3 class="tool-card-title">
+          <a :href="withBase(tool.href)" class="tool-card-link">{{ tool.name }}</a>
+        </h3>
       </div>
       <p class="tool-card-description">{{ tool.description }}</p>
       <div class="tool-card-pillars">
         <span class="pillar-label">Supports Capabilities:</span>
         <div class="pillar-icons-centered">
-          <a v-for="pillar in tool.pillars" :key="pillar" :href="withBase(`/framework/${pillar}`)" class="pillar-icon-link" @click.stop>
+          <a v-for="pillar in tool.pillars" :key="pillar" :href="withBase(`/framework/${pillar}`)" :aria-label="`${pillar.charAt(0).toUpperCase() + pillar.slice(1)} pillar`" class="pillar-icon-link">
             <PillarIcon :pillar="pillar" :size="48" />
           </a>
         </div>
       </div>
-    </a>
+    </div>
   </div>
 </PageSection>
 
@@ -413,6 +415,7 @@ const getStartedCards = [
 }
 
 .tool-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
@@ -422,6 +425,24 @@ const getStartedCards = [
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   text-decoration: none !important;
   cursor: pointer;
+}
+
+/* Override VitePress .vp-doc h3 { position: relative } so the stretched
+   .tool-card-link::after overlay positions against .tool-card instead. */
+.vp-doc .tool-card-header,
+.vp-doc .tool-card-title {
+  position: static;
+}
+
+.tool-card-link {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.tool-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .tool-card:hover {
@@ -497,6 +518,8 @@ const getStartedCards = [
 }
 
 .pillar-icon-link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   text-decoration: none;
   transition: opacity 0.2s ease;

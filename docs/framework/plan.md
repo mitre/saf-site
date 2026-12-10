@@ -17,6 +17,7 @@ const planTools = [
 
 <PageSection
   orientation="horizontal"
+  ratio="wide-content"
   headline="SAF Framework"
   description="It's hard to hit a target that you can't see. Similarly, it's hard to implement quality security automation without understanding your requirements. The Plan phase of the MITRE SAF™ helps you identify which security guidance applies to your software components."
   :links="[
@@ -116,6 +117,11 @@ const planTools = [
     align-items: center;
     justify-content: center;
     min-height: 300px;
+  }
+
+  .framework-desktop-icon svg {
+    max-width: 100%;
+    height: auto;
   }
 }
 </style>

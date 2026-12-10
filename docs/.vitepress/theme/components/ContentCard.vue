@@ -58,11 +58,11 @@ const contentUrl = computed(() => {
   <a :href="contentUrl" class="content-card-link">
     <Card class="content-card hover:border-border">
       <CardHeader class="p-6 pb-3">
-        <div class="flex items-start justify-between gap-3">
-          <CardTitle class="text-[0.9375rem] leading-snug font-semibold text-foreground">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <CardTitle class="text-[0.9375rem] leading-snug font-semibold text-foreground min-w-0">
             {{ content.name }}
           </CardTitle>
-          <div class="flex flex-wrap gap-1 shrink-0">
+          <div class="flex flex-wrap gap-1">
             <PillarBadge :pillar="pillar" size="sm" :show-label="true" />
             <Badge
               v-if="content.tags?.includes('tool')"
@@ -114,6 +114,7 @@ const contentUrl = computed(() => {
 <style scoped>
 .content-card-link {
   display: block;
+  min-width: 0;
   text-decoration: none;
   color: inherit;
 }
