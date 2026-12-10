@@ -3,27 +3,22 @@ import { expect, test } from '@playwright/test'
 /**
  * Navbar dropdown clipping guard.
  *
- * VitePress sets `overflow-x: clip` on `.VPNav` (VPNav.vue). WebKit applies
- * that clip to the Y axis as well, so Safari cuts off the flyout menus, which
- * are positioned below the 64px-tall header — they flicker and never render.
- * Upstream: https://github.com/vuejs/vitepress/issues/5050, fixed upstream
- * (closed 2025-12-08) but after our pinned 2.0.0-alpha.15, so custom.css still
- * lifts the clip at the widths where it is not needed; these tests pin that
- * contract from both sides.
+ * Historically, VitePress 2.0.0-alpha.15 set `overflow-x: clip` on `.VPNav`
+ * (VPNav.vue). WebKit applies that clip to the Y axis as well, cutting off the
+ * flyout menus positioned below the 64px header (vuejs/vitepress#5050).
+ *
+ * Upstream removed `overflow-x: clip` from `.VPNav` in 2.0.0-alpha.16+ and
+ * handles narrow-viewport overflow in VPNavBar instead, so custom.css no longer
+ * carries a workaround. These tests guard against regressions from either side:
+ * `.VPNav` must keep `overflow-x: visible` (no WebKit flyout clip) and the
+ * document must never gain a horizontal scrollbar at narrow or wide viewports.
  *
  * NOTE ON COVERAGE: these run under both chromium and webkit (see
- * playwright.config.ts). Under Chromium they verify the CSS contract and the
- * no-horizontal-scroll property only — Chromium honours `overflow-y: visible`
- * and never reproduced the Safari symptom. Under WebKit the computed-style
- * assertions below do run on the engine that has the bug, so reverting the
- * custom.css fix would flip them. What NO engine here asserts is painting:
- * every assertion reads computed style or layout boxes, never pixels.
+ * playwright.config.ts). Under WebKit the computed-style assertions run on the
+ * engine affected by #5050. Every assertion reads computed style or layout
+ * boxes, never pixels.
  */
 
-// Below 960px `.VPNav` is `position: relative`, so its overflow extends the
-// document's scroll area and the clip is load-bearing. At and above 960px
-// upstream switches it to `position: fixed`, where overflow no longer
-// contributes to document scroll — which is what makes lifting the clip safe.
 const NARROW = [375, 640, 768, 850]
 const WIDE = [960, 1024, 1180, 1280, 1440, 1920]
 
@@ -41,20 +36,8 @@ test.describe('navbar dropdown is not clipped by the nav', () => {
       await page.goto('/')
       await page.waitForSelector('.VPNavBarMenu .VPFlyout')
 
-      // The fix: no horizontal clip at widths where the nav is position:fixed.
+      // No horizontal clip on .VPNav so WebKit does not clip dropdown flyouts on Y.
       expect(await navOverflowX(page)).toBe('visible')
-    })
-  }
-
-  for (const width of NARROW) {
-    test(`preserves the upstream clip at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 })
-      await page.goto('/')
-      await page.waitForSelector('.VPNav')
-
-      // Below 960px the clip still does real work; lifting it here would add a
-      // document horizontal scrollbar.
-      expect(await navOverflowX(page)).toBe('clip')
     })
   }
 
