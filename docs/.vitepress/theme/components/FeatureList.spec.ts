@@ -6,7 +6,12 @@ import FeatureList from './FeatureList.vue'
 describe('featureList', () => {
   it('renders the items prop as a list (ul role=list + one li per item)', () => {
     const wrapper = mount(FeatureList, {
-      props: { items: [{ title: 'One' }, { title: 'Two' }] },
+      props: {
+        items: [
+          { title: 'One' },
+          { title: 'Two' },
+        ],
+      },
     })
 
     const ul = wrapper.find('ul.feature-list')
@@ -18,7 +23,11 @@ describe('featureList', () => {
   it('wraps custom slot content in list items', () => {
     const wrapper = mount(FeatureList, {
       slots: {
-        default: () => [h('div', 'A'), h('div', 'B'), h('div', 'C')],
+        default: () => [
+          h('div', 'A'),
+          h('div', 'B'),
+          h('div', 'C'),
+        ],
       },
     })
 

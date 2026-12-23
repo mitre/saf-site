@@ -8,7 +8,9 @@ const UNKNOWN = 'Zzz Unknown Brand 999'
 
 describe('brandIcon accessibility', () => {
   it('exposes the brand name as an accessible image by default', () => {
-    const wrapper = mount(BrandIcon, { props: { name: UNKNOWN } })
+    const wrapper = mount(BrandIcon, {
+      props: { name: UNKNOWN },
+    })
 
     const root = wrapper.find('.brand-icon-fallback')
     expect(root.attributes('role')).toBe('img')
@@ -17,7 +19,9 @@ describe('brandIcon accessibility', () => {
   })
 
   it('hides itself from assistive tech when decorative', () => {
-    const wrapper = mount(BrandIcon, { props: { name: UNKNOWN, decorative: true } })
+    const wrapper = mount(BrandIcon, {
+      props: { name: UNKNOWN, decorative: true },
+    })
 
     const root = wrapper.find('.brand-icon-fallback')
     expect(root.attributes('aria-hidden')).toBe('true')

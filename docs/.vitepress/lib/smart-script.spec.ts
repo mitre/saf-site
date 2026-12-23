@@ -27,18 +27,29 @@ describe('smartScriptDeep', () => {
     const input = {
       name: 'MITRE SAF(tm)',
       slug: 'mitre-saf',
-      items: [{ title: 'eMASSer(tm)' }, { title: 'plain' }],
+      items: [
+        { title: 'eMASSer(tm)' },
+        { title: 'plain' },
+      ],
     }
 
     expect(smartScriptDeep(input)).toEqual({
       name: 'MITRE SAF™',
       slug: 'mitre-saf',
-      items: [{ title: 'eMASSer™' }, { title: 'plain' }],
+      items: [
+        { title: 'eMASSer™' },
+        { title: 'plain' },
+      ],
     })
   })
 
   it('leaves non-strings, slugs and urls untouched', () => {
-    const input = { count: 3, enabled: true, slug: 'a-b-c', url: 'https://x.io' }
+    const input = {
+      count: 3,
+      enabled: true,
+      slug: 'a-b-c',
+      url: 'https://x.io',
+    }
     expect(smartScriptDeep(input)).toEqual(input)
   })
 })

@@ -35,7 +35,12 @@ export interface SuccessResult<T = unknown> {
 // ============================================================================
 
 export const VALID_CONTENT_TYPES = ['validation', 'hardening'] as const
-export const VALID_STATUSES = ['active', 'beta', 'deprecated', 'draft'] as const
+export const VALID_STATUSES = [
+  'active',
+  'beta',
+  'deprecated',
+  'draft',
+] as const
 export const VALID_AUTOMATION_LEVELS = ['full', 'partial', 'manual'] as const
 
 export type ContentType = typeof VALID_CONTENT_TYPES[number]
@@ -85,7 +90,9 @@ export function formatErrors(errors: string[], format: OutputFormat): string {
   }
 
   // Text format
-  const lines: string[] = [pc.red('Errors:')]
+  const lines: string[] = [
+    pc.red('Errors:'),
+  ]
   for (const error of errors) {
     lines.push(pc.red(`  ✗ ${error}`))
   }
@@ -131,7 +138,10 @@ export function exitWithError(message: string, format: OutputFormat): never {
  */
 export function formatSuccess(message: string, format: OutputFormat, id?: string): string {
   if (format === 'json') {
-    return JSON.stringify({ success: true, ...(id && { id }) }, null, 2)
+    return JSON.stringify({
+      success: true,
+      ...(id && { id }),
+    }, null, 2)
   }
 
   if (format === 'quiet') {
@@ -159,7 +169,10 @@ export function formatWarnings(warnings: string[]): string {
   if (warnings.length === 0)
     return ''
 
-  const lines: string[] = ['', pc.yellow('Warnings:')]
+  const lines: string[] = [
+    '',
+    pc.yellow('Warnings:'),
+  ]
   for (const warning of warnings) {
     lines.push(pc.yellow(`  ⚠ ${warning}`))
   }
@@ -189,7 +202,9 @@ export function formatErrorsText(errors: string[]): string {
   if (errors.length === 0)
     return ''
 
-  const lines: string[] = [pc.red('Errors:')]
+  const lines: string[] = [
+    pc.red('Errors:'),
+  ]
   for (const error of errors) {
     lines.push(pc.red(`  ✗ ${error}`))
   }
@@ -243,7 +258,9 @@ export async function withErrorHandling(
     await fn()
   }
   catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
+    const message = error instanceof Error
+      ? error.message
+      : String(error)
     exitWithError(message, format)
   }
 }

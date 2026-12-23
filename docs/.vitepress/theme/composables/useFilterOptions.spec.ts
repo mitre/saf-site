@@ -63,7 +63,9 @@ describe('useFilterOptions', () => {
     })
 
     it('reacts to items changes', () => {
-      const items = ref([{ name: 'First' }])
+      const items = ref([
+        { name: 'First' },
+      ])
 
       const names = useUniqueValues(items, 'name')
       expect(names.value).toEqual(['First'])

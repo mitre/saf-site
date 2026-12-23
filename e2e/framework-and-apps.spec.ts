@@ -35,7 +35,9 @@ test.describe('framework pillar hero buttons stay on one line without overflowin
         const layout = await page.evaluate(() => {
           const hero = document.querySelector('.page-section')
           const content = hero?.querySelector('.page-section-content')
-          const buttons = [...(hero?.querySelectorAll('.page-section-links a') ?? [])]
+          const buttons = [
+            ...(hero?.querySelectorAll('.page-section-links a') ?? []),
+          ]
           if (!content || buttons.length < 2)
             return null
           const contentRect = content.getBoundingClientRect()

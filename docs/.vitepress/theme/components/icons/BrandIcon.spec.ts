@@ -21,7 +21,9 @@ vi.mock('vitepress', () => ({
 }))
 
 function srcFor(name: string): string | undefined {
-  return mount(BrandIcon, { props: { name } }).find('img.brand-icon-local').attributes('src')
+  return mount(BrandIcon, {
+    props: { name },
+  }).find('img.brand-icon-local').attributes('src')
 }
 
 describe('brandIcon local SVG resolution', () => {
@@ -72,7 +74,9 @@ describe('brandIcon local SVG resolution', () => {
       // hydrates in dark mode. Mounting fresh per theme (as the tests above do)
       // would not catch a component that reads isDark once and never updates.
       isDark.value = false
-      const wrapper = mount(BrandIcon, { props: { name: 'Cinc Auditor' } })
+      const wrapper = mount(BrandIcon, {
+        props: { name: 'Cinc Auditor' },
+      })
       expect(wrapper.find('img.brand-icon-local').attributes('src')).toBe('/icons/cinc.svg')
 
       isDark.value = true

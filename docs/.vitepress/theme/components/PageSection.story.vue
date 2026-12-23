@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CheckCircle, FileCode, Shield } from 'lucide-vue-next'
+import { CheckCircle, FileCode, Shield } from '@lucide/vue'
 import FeatureList from './FeatureList.vue'
 import PageSection from './PageSection.vue'
 import Placeholder from './Placeholder.vue'

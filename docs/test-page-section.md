@@ -4,7 +4,7 @@ aside: false
 ---
 
 <script setup>
-import { Shield, Hammer, FileCode, CheckCircle, Zap, Users, ArrowRight } from 'lucide-vue-next'
+import { Shield, Hammer, FileCode, CheckCircle, Zap, Users, ArrowRight } from '@lucide/vue'
 
 // Sample feature items (generic demo content)
 const exampleFeatures = [

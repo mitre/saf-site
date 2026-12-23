@@ -29,7 +29,9 @@ test.describe('SAF app detail pages', () => {
   for (const { route, heading } of APP_DETAIL_ROUTES) {
     test(`${route} renders app details and GitHub link without errors`, async ({ page, baseURL }) => {
       const errors: string[] = []
-      const appOrigin = baseURL ? new URL(baseURL).origin : ''
+      const appOrigin = baseURL
+        ? new URL(baseURL).origin
+        : ''
       page.on('pageerror', err => errors.push(`pageerror: ${err.message}`))
       page.on('console', (msg) => {
         if (msg.type() !== 'error')
@@ -55,7 +57,9 @@ test('all visible images load cleanly across key pages', async ({ page }) => {
     await page.goto(route, { waitUntil: 'load' })
 
     const brokenImages = await page.evaluate(async () => {
-      const imgs = [...document.querySelectorAll('img')]
+      const imgs = [
+        ...document.querySelectorAll('img'),
+      ]
       // Trigger lazy images inside the document to load before checking.
       await Promise.all(imgs.map(async (img) => {
         if (img.complete)

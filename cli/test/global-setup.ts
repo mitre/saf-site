@@ -49,7 +49,10 @@ function getGitHubToken(): string | null {
 
   // Try to get token from gh CLI (standard for local development)
   try {
-    const token = execSync('gh auth token', { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] }).trim()
+    const token = execSync('gh auth token', {
+      encoding: 'utf-8',
+      stdio: ['pipe', 'pipe', 'pipe'],
+    }).trim()
     if (token) {
       return token
     }

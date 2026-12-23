@@ -751,7 +751,9 @@ describe('executeSyncPlans', () => {
     const upsertRelease = vi.fn().mockResolvedValue({})
     const { executeSyncPlans } = await import('./content.logic.js')
 
-    const summary = await executeSyncPlans([driftPlan()], { updateContent, upsertRelease }, { dryRun: false })
+    const summary = await executeSyncPlans([
+      driftPlan(),
+    ], { updateContent, upsertRelease }, { dryRun: false })
 
     expect(updateContent).toHaveBeenCalledWith('content-123', { version: '1.2.0', releaseDate: '2026-07-01T00:00:00Z' })
     expect(upsertRelease).toHaveBeenCalledWith('content-123', { slug: 'rhel-9-stig-v1-2-0', version: '1.2.0', releaseDate: '2026-07-01T00:00:00Z' })
@@ -764,7 +766,9 @@ describe('executeSyncPlans', () => {
     const upsertRelease = vi.fn()
     const { executeSyncPlans } = await import('./content.logic.js')
 
-    const summary = await executeSyncPlans([driftPlan()], { updateContent, upsertRelease }, { dryRun: true })
+    const summary = await executeSyncPlans([
+      driftPlan(),
+    ], { updateContent, upsertRelease }, { dryRun: true })
 
     expect(updateContent).not.toHaveBeenCalled()
     expect(upsertRelease).not.toHaveBeenCalled()
@@ -883,7 +887,9 @@ describe('discoverContent', () => {
   it('does not treat a same-named repo in a different org as present', async () => {
     const { discoverContent } = await import('./content.logic.js')
 
-    const repos = [repo('rhel-9-stig-baseline')]
+    const repos = [
+      repo('rhel-9-stig-baseline'),
+    ]
     const existing = ['https://github.com/someone-else/rhel-9-stig-baseline']
 
     expect(discoverContent(repos, existing).map(c => c.name)).toEqual(['rhel-9-stig-baseline'])
@@ -908,7 +914,9 @@ describe('discoverContent', () => {
   it('silently skips unparseable entries in the existing URL list', async () => {
     const { discoverContent } = await import('./content.logic.js')
 
-    const repos = [repo('debian-12-stig-baseline')]
+    const repos = [
+      repo('debian-12-stig-baseline'),
+    ]
     const existing = ['not a url at all \u0000', '']
 
     expect(discoverContent(repos, existing).map(c => c.name)).toEqual(['debian-12-stig-baseline'])
@@ -917,7 +925,9 @@ describe('discoverContent', () => {
   it('falls back to the repo name when its htmlUrl does not parse', async () => {
     const { discoverContent } = await import('./content.logic.js')
 
-    const repos = [repo('debian-12-stig-baseline', { htmlUrl: 'not-github' })]
+    const repos = [
+      repo('debian-12-stig-baseline', { htmlUrl: 'not-github' }),
+    ]
 
     expect(discoverContent(repos, []).map(c => c.name)).toEqual(['debian-12-stig-baseline'])
   })
@@ -926,7 +936,9 @@ describe('discoverContent', () => {
     const { discoverContent } = await import('./content.logic.js')
 
     // A content record pointing INTO a repo subdirectory still means the repo is covered
-    const repos = [repo('profiles-monorepo-stig-baseline')]
+    const repos = [
+      repo('profiles-monorepo-stig-baseline'),
+    ]
     const existing = ['https://github.com/mitre/profiles-monorepo-stig-baseline/tree/main/profiles/rhel-9']
 
     expect(discoverContent(repos, existing)).toEqual([])

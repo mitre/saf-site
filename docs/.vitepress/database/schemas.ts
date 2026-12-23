@@ -55,7 +55,12 @@ const semverPattern = /^\d+\.\d+\.\d+(-[0-9A-Z-]+(\.[0-9A-Z-]+)*)?(\+[0-9A-Z-]+(
 // ENUMS
 // ============================================================================
 
-export const orgTypeEnum = z.enum(['vendor', 'government', 'community', 'standards_body'])
+export const orgTypeEnum = z.enum([
+  'vendor',
+  'government',
+  'community',
+  'standards_body',
+])
   .meta({
     id: 'org_type',
     title: 'Organization Type',
@@ -69,7 +74,12 @@ export const standardTypeEnum = z.enum(['regulatory', 'industry', 'government'])
     description: 'Classification of security standard: regulatory (compliance mandated), industry (best practices), or government (agency-specific)',
   })
 
-export const tagCategoryEnum = z.enum(['platform', 'compliance', 'feature', 'technology'])
+export const tagCategoryEnum = z.enum([
+  'platform',
+  'compliance',
+  'feature',
+  'technology',
+])
   .meta({
     id: 'tag_category',
     title: 'Tag Category',
@@ -83,7 +93,12 @@ export const contentTypeEnum = z.enum(['validation', 'hardening'])
     description: 'Type of security content: validation (InSpec profiles for testing) or hardening (Ansible/Chef for remediation)',
   })
 
-export const statusEnum = z.enum(['active', 'beta', 'deprecated', 'draft'])
+export const statusEnum = z.enum([
+  'active',
+  'beta',
+  'deprecated',
+  'draft',
+])
   .meta({
     id: 'status',
     title: 'Publication Status',

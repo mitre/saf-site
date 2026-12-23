@@ -92,7 +92,10 @@ function createLowerCaseIdMap(records: Array<{ name?: string, id: string }>): Ma
   return new Map(
     records
       .filter((r): r is { name: string, id: string } => typeof r.name === 'string')
-      .map(r => [r.name.toLowerCase(), r.id]),
+      .map(r => [
+        r.name.toLowerCase(),
+        r.id,
+      ]),
   )
 }
 

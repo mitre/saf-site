@@ -76,7 +76,9 @@ describe('logoGrid', () => {
     it('uses BrandIcon for items without custom image', () => {
       const wrapper = mount(LogoGrid, {
         props: {
-          items: [{ name: 'GitHub' }],
+          items: [
+            { name: 'GitHub' },
+          ],
         },
       })
 
@@ -135,7 +137,12 @@ describe('logoGrid', () => {
   describe('sizing', () => {
     it('passes size prop to BrandIcon', () => {
       const wrapper = mount(LogoGrid, {
-        props: { items: [{ name: 'GitHub' }], size: 64 },
+        props: {
+          items: [
+            { name: 'GitHub' },
+          ],
+          size: 64,
+        },
       })
 
       // Check that size is passed (via the rendered icon)
@@ -146,7 +153,9 @@ describe('logoGrid', () => {
     it('applies size to custom images', () => {
       const wrapper = mount(LogoGrid, {
         props: {
-          items: [{ name: 'Custom', image: '/logo.png' }],
+          items: [
+            { name: 'Custom', image: '/logo.png' },
+          ],
           size: 64,
         },
       })

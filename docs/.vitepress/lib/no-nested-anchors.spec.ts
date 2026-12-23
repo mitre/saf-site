@@ -47,7 +47,9 @@ function stripMarkdownCodeBlocks(source: string): string {
 }
 
 function extractInspectableMarkup(source: string, isMarkdown: boolean): string {
-  let cleaned = isMarkdown ? stripMarkdownCodeBlocks(source) : source
+  let cleaned = isMarkdown
+    ? stripMarkdownCodeBlocks(source)
+    : source
   if (!isMarkdown) {
     const match = cleaned.match(/<template\b[^>]*>([\s\S]*)<\/template>/)
     cleaned = match ? match[1] : ''

@@ -89,7 +89,10 @@ async function addFieldsToCollection(collectionName: string) {
     }
 
     // Merge existing fields with new fields
-    const updatedFields = [...existingFields, ...fieldsToAdd]
+    const updatedFields = [
+      ...existingFields,
+      ...fieldsToAdd,
+    ]
 
     // Update collection with new fields
     await pb.collections.update(collection.id, {

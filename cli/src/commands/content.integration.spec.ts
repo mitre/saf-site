@@ -99,7 +99,9 @@ const mockInspecProfile = {
   maintainer: 'MITRE SAF Team',
   summary: 'InSpec profile for RHEL 9 STIG compliance',
   license: 'Apache-2.0',
-  supports: [{ platform: 'redhat' }],
+  supports: [
+    { platform: 'redhat' },
+  ],
 }
 
 const mockCreatedRecord = {
@@ -547,7 +549,9 @@ describe('output Formatting Integration', () => {
 
     const result = prepareContentUpdate(
       { version: '1.0.0' },
-      { updates: { version: '2.0.0' } },
+      {
+        updates: { version: '2.0.0' },
+      },
     )
 
     // JSON format
@@ -577,14 +581,28 @@ describe('content Sync Flow Integration', () => {
     const { planContentSync, executeSyncPlans } = await import('./content.logic.js')
 
     const records = [
-      { id: 'content-123', slug: 'rhel-9-stig', name: 'RHEL 9 STIG', github: 'https://github.com/mitre/rhel-9-stig-baseline', version: '1.0.0' },
-      { id: 'content-456', slug: 'ubuntu-2204-stig', name: 'Ubuntu 22.04 STIG', github: 'https://github.com/mitre/ubuntu-2204-stig-baseline', version: '2.0.0' },
+      {
+        id: 'content-123',
+        slug: 'rhel-9-stig',
+        name: 'RHEL 9 STIG',
+        github: 'https://github.com/mitre/rhel-9-stig-baseline',
+        version: '1.0.0',
+      },
+      {
+        id: 'content-456',
+        slug: 'ubuntu-2204-stig',
+        name: 'Ubuntu 22.04 STIG',
+        github: 'https://github.com/mitre/ubuntu-2204-stig-baseline',
+        version: '2.0.0',
+      },
     ]
 
     const syncDeps = {
       parseGitHubUrl: vi.fn((url: string) => {
         const m = /github\.com\/([^/]+)\/([^/]+)/.exec(url)
-        return m ? { owner: m[1], repo: m[2] } : null
+        return m
+          ? { owner: m[1], repo: m[2] }
+          : null
       }),
       fetchInspecYml: vi.fn(async (_owner: string, repo: string) =>
         repo === 'rhel-9-stig-baseline'
@@ -613,7 +631,14 @@ describe('content Sync Flow Integration', () => {
       upsertRelease: writeUpsertRelease,
     }, { dryRun: false })
 
-    expect(summary).toEqual({ total: 2, upToDate: 1, drift: 1, applied: 1, warnings: 0, errors: 0 })
+    expect(summary).toEqual({
+      total: 2,
+      upToDate: 1,
+      drift: 1,
+      applied: 1,
+      warnings: 0,
+      errors: 0,
+    })
     expect(writeUpdateContent).toHaveBeenCalledWith('content-123', { version: '1.2.0', releaseDate: '2026-07-01T00:00:00Z' })
     expect(writeUpsertRelease).toHaveBeenCalledWith('content-123', {
       slug: 'rhel-9-stig-v1-2-0',
@@ -626,7 +651,13 @@ describe('content Sync Flow Integration', () => {
     const { planContentSync, executeSyncPlans } = await import('./content.logic.js')
     const { formatSyncResult } = await import('./content.cli.js')
 
-    const record = { id: 'content-123', slug: 'rhel-9-stig', name: 'RHEL 9 STIG', github: 'https://github.com/mitre/rhel-9-stig-baseline', version: '1.0.0' }
+    const record = {
+      id: 'content-123',
+      slug: 'rhel-9-stig',
+      name: 'RHEL 9 STIG',
+      github: 'https://github.com/mitre/rhel-9-stig-baseline',
+      version: '1.0.0',
+    }
     const syncDeps = {
       parseGitHubUrl: vi.fn().mockReturnValue({ owner: 'mitre', repo: 'rhel-9-stig-baseline' }),
       fetchInspecYml: vi.fn().mockResolvedValue({ name: 'rhel-9', version: '1.2.0' }),

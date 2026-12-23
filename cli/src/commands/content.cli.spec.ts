@@ -446,7 +446,14 @@ describe('formatSyncResult', () => {
       messages: ['Version mismatch: inspec.yml says 1.1.0 but the latest release/tag is 1.3.0 \u2014 resolve upstream before syncing'],
     },
   ]
-  const summary = { total: 3, upToDate: 1, drift: 1, applied: 0, warnings: 1, errors: 0 }
+  const summary = {
+    total: 3,
+    upToDate: 1,
+    drift: 1,
+    applied: 0,
+    warnings: 1,
+    errors: 0,
+  }
 
   describe('json format', () => {
     it('emits parseable JSON with summary and plans', () => {

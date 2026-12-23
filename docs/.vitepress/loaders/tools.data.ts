@@ -127,7 +127,9 @@ export default defineLoader({
       let demos: ToolDemo[] = []
       if (tool.demos) {
         try {
-          demos = typeof tool.demos === 'string' ? JSON.parse(tool.demos) : tool.demos
+          demos = typeof tool.demos === 'string'
+            ? JSON.parse(tool.demos)
+            : tool.demos
         }
         catch (e) {
           console.warn(`Failed to parse demos for tool ${tool.name}:`, e)
@@ -139,7 +141,9 @@ export default defineLoader({
         let links: DistributionLink[] = []
         if (d.links) {
           try {
-            links = typeof d.links === 'string' ? JSON.parse(d.links) : d.links
+            links = typeof d.links === 'string'
+              ? JSON.parse(d.links)
+              : d.links
           }
           catch (e) {
             console.warn(`Failed to parse links for distribution ${d.name}:`, e)

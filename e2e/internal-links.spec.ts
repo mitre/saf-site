@@ -62,7 +62,9 @@ test('all internal links on key pages resolve without 4xx/5xx responses', async 
 
   expect(linkSources.size).toBeGreaterThan(20)
 
-  const entries = [...linkSources.entries()]
+  const entries = [
+    ...linkSources.entries(),
+  ]
   const broken: string[] = []
   const BATCH_SIZE = 10
   for (let i = 0; i < entries.length; i += BATCH_SIZE) {

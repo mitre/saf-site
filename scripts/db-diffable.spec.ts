@@ -225,7 +225,10 @@ describe('db-diffable', () => {
     it('excludeRows keeps the table schema but writes an empty data file', () => {
       createTwoTablesDb(dbPath)
 
-      const result = dump(dbPath, diffableDir, { quiet: true, excludeRows: ['one_table'] })
+      const result = dump(dbPath, diffableDir, {
+        quiet: true,
+        excludeRows: ['one_table'],
+      })
       expect(result).toBe(0)
 
       // Schema preserved so a fresh load() can recreate the table
@@ -243,7 +246,10 @@ describe('db-diffable', () => {
     it('excludeWhere filters matching rows out of the export', () => {
       createOneTableDb(dbPath)
 
-      const result = dump(dbPath, diffableDir, { quiet: true, excludeWhere: { one_table: 'name = \'Tilda\'' } })
+      const result = dump(dbPath, diffableDir, {
+        quiet: true,
+        excludeWhere: { one_table: 'name = \'Tilda\'' },
+      })
       expect(result).toBe(0)
 
       const lines = readFileSync(join(diffableDir, 'one_table.ndjson'), 'utf-8').trim().split('\n')
@@ -254,7 +260,10 @@ describe('db-diffable', () => {
 
     it('excludeRows round-trips through load() as an empty table', () => {
       createTwoTablesDb(dbPath)
-      dump(dbPath, diffableDir, { quiet: true, excludeRows: ['one_table'] })
+      dump(dbPath, diffableDir, {
+        quiet: true,
+        excludeRows: ['one_table'],
+      })
 
       const restoredPath = join(testDir, 'restored.db')
       const result = load(restoredPath, diffableDir, { quiet: true })
@@ -827,7 +836,11 @@ describe('db-diffable', () => {
       writeFileSync(join(diffableDir, 'empty.ndjson'), '')
       writeFileSync(
         join(diffableDir, 'empty.metadata.json'),
-        JSON.stringify({ name: 'empty', columns: ['id'], schema: 'CREATE TABLE empty (id INTEGER)' }),
+        JSON.stringify({
+          name: 'empty',
+          columns: ['id'],
+          schema: 'CREATE TABLE empty (id INTEGER)',
+        }),
       )
 
       const originalLog = console.log
@@ -851,7 +864,9 @@ describe('db-diffable', () => {
 describe('diffable/ repo invariants', () => {
   const diffable = join(process.cwd(), '..', '.pocketbase', 'pb_data', 'diffable')
   const diffableAlt = join(process.cwd(), '.pocketbase', 'pb_data', 'diffable')
-  const dir = existsSync(diffable) ? diffable : diffableAlt
+  const dir = existsSync(diffable)
+    ? diffable
+    : diffableAlt
 
   it('every non-view collection has a metadata file so load() can recreate its table', () => {
     const meta = JSON.parse(readFileSync(join(dir, '_collections.metadata.json'), 'utf-8'))

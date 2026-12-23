@@ -190,7 +190,9 @@ const localSvg = computed(() => {
   // before the light map is consulted, so a brand that only FUZZY-matches a
   // dark key would beat its own EXACT light entry. Unreachable with the two
   // keys currently in localSvgDarkMap, but keep it in mind if that map grows.
-  const maps = isDark.value ? [localSvgDarkMap, localSvgMap] : [localSvgMap]
+  const maps = isDark.value
+    ? [localSvgDarkMap, localSvgMap]
+    : [localSvgMap]
   for (const map of maps) {
     if (map[key])
       return withBase(map[key])
@@ -243,7 +245,9 @@ const brandColor = computed(() => {
   const key = props.name.toLowerCase()
 
   // Check if we should use dark mode colors
-  const colorMap = isDark.value ? brandColorsDark : {}
+  const colorMap = isDark.value
+    ? brandColorsDark
+    : {}
 
   // Try dark mode color first if in dark mode
   if (isDark.value && colorMap[key])

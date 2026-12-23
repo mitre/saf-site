@@ -87,13 +87,19 @@ export function validateSlug(slug: string): {
 
   // Check if slug ends with a known standard
   const lastPart = parts.at(-1)
-  const secondLastPart = parts.length > 1 ? parts[parts.length - 2] : null
+  const secondLastPart = parts.length > 1
+    ? parts[parts.length - 2]
+    : null
 
   // Standards can be hyphenated (pci-dss, nist-800-53)
   const possibleStandards = [
     lastPart,
-    secondLastPart ? `${secondLastPart}-${lastPart}` : null,
-    parts.length > 2 ? `${parts[parts.length - 3]}-${secondLastPart}-${lastPart}` : null,
+    secondLastPart
+      ? `${secondLastPart}-${lastPart}`
+      : null,
+    parts.length > 2
+      ? `${parts[parts.length - 3]}-${secondLastPart}-${lastPart}`
+      : null,
   ].filter(Boolean) as string[]
 
   const hasValidStandard = possibleStandards.some(s => standardIdentifiers.includes(s))
@@ -287,7 +293,9 @@ export function auditSlug(slug: string, name: string): AuditResult {
   return {
     compliant: issues.length === 0,
     issues,
-    suggestedSlug: issues.length > 0 ? undefined : slug,
+    suggestedSlug: issues.length > 0
+      ? undefined
+      : slug,
   }
 }
 
@@ -344,7 +352,9 @@ export function auditEntity(
 
       // Extract version from name
       const versionMatch = data.name.match(VERSION_REGEX)
-      const version = versionMatch ? versionMatch[1].replace('.', '') : ''
+      const version = versionMatch
+        ? versionMatch[1].replace('.', '')
+        : ''
 
       if (targetAbbrev) {
         suggestedSlug = version

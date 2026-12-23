@@ -6,7 +6,7 @@ wideLayout: true
 ---
 
 <script setup>
-import { Wrench, Shield, Spool } from 'lucide-vue-next'
+import { Wrench, Shield, Spool } from '@lucide/vue'
 import PillarIcon from '../.vitepress/theme/components/icons/PillarIcon.vue'
 
 const hardenTools = [

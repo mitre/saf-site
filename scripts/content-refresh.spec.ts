@@ -4,7 +4,14 @@ import { buildRefreshReport, isDiscoverReport, isSyncReport } from './content-re
 // Fixtures shaped like the CLI's real --json outputs
 const syncReport = {
   dryRun: false,
-  summary: { total: 156, upToDate: 116, drift: 2, applied: 2, warnings: 37, errors: 1 },
+  summary: {
+    total: 156,
+    upToDate: 116,
+    drift: 2,
+    applied: 2,
+    warnings: 37,
+    errors: 1,
+  },
   plans: [
     {
       id: 'content-1',
@@ -86,7 +93,14 @@ describe('buildRefreshReport', () => {
   it('omits the drift and error sections when there is nothing to report', () => {
     const quiet = {
       dryRun: false,
-      summary: { total: 10, upToDate: 10, drift: 0, applied: 0, warnings: 0, errors: 0 },
+      summary: {
+        total: 10,
+        upToDate: 10,
+        drift: 0,
+        applied: 0,
+        warnings: 0,
+        errors: 0,
+      },
       plans: [],
     }
     const report = buildRefreshReport(quiet as any, { org: 'mitre', count: 0, candidates: [] } as any)
@@ -130,7 +144,10 @@ describe('report shape guards', () => {
   })
 
   it('rejects the CLI error payload so a failed sync aborts before export', () => {
-    const cliError = { success: false, errors: ['Failed to authenticate with Pocketbase'] }
+    const cliError = {
+      success: false,
+      errors: ['Failed to authenticate with Pocketbase'],
+    }
 
     expect(isSyncReport(cliError)).toBe(false)
     expect(isDiscoverReport(cliError)).toBe(false)

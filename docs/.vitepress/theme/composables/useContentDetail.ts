@@ -169,7 +169,9 @@ export function useContentDetail(content: ContentItem): ContentDetailReturn {
   })
 
   const formattedProfileVersion = computed(() => {
-    return content.version ? `v${content.version}` : ''
+    return content.version
+      ? `v${content.version}`
+      : ''
   })
 
   const benchmarkLabel = computed(() => {
@@ -224,7 +226,11 @@ export function useContentDetail(content: ContentItem): ContentDetailReturn {
       for (const pkg of content.packages) {
         const baseUrl = REGISTRY_URLS[pkg.registry]
         if (baseUrl) {
-          const registryLabel = pkg.registry === 'npm' ? 'npm' : pkg.registry === 'rubygems' ? 'RubyGems' : 'PyPI'
+          const registryLabel = pkg.registry === 'npm'
+            ? 'npm'
+            : pkg.registry === 'rubygems'
+              ? 'RubyGems'
+              : 'PyPI'
           urls.push({
             label: `${registryLabel}: ${pkg.name}`,
             url: `${baseUrl}${pkg.name}`,

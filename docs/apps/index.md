@@ -6,7 +6,7 @@ wideLayout: true
 ---
 
 <script setup>
-import { Eye, Terminal, PenTool, BookText } from 'lucide-vue-next'
+import { Eye, Terminal, PenTool, BookText } from '@lucide/vue'
 import { withBase } from 'vitepress'
 import BrandIcon from '../.vitepress/theme/components/icons/BrandIcon.vue'
 

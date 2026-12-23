@@ -73,7 +73,9 @@ onMounted(async () => {
     jsonData.value = await res.json()
   }
   catch (e) {
-    error.value = e instanceof Error ? e.message : 'Failed to load schema'
+    error.value = e instanceof Error
+      ? e.message
+      : 'Failed to load schema'
   }
   finally {
     loading.value = false

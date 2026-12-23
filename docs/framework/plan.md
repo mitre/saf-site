@@ -6,7 +6,7 @@ wideLayout: true
 ---
 
 <script setup>
-import { FileSearch, PenTool } from 'lucide-vue-next'
+import { FileSearch, PenTool } from '@lucide/vue'
 import PillarIcon from '../.vitepress/theme/components/icons/PillarIcon.vue'
 
 const planTools = [

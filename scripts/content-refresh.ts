@@ -104,8 +104,11 @@ export function buildRefreshReport(sync: SyncReport, discover: DiscoverReport): 
   if (discover.count) {
     lines.push(`Newest first (top ${Math.min(DISCOVER_LIST_CAP, discover.count)}) — review and import with \`pnpm cli content add <url>\`:`)
     lines.push('')
-    for (const c of discover.candidates.slice(0, DISCOVER_LIST_CAP))
-      lines.push(`- [${c.name}](${c.htmlUrl}) — pushed ${c.pushedAt ? c.pushedAt.slice(0, 10) : 'unknown'}`)
+    for (const c of discover.candidates.slice(0, DISCOVER_LIST_CAP)) {
+      lines.push(`- [${c.name}](${c.htmlUrl}) — pushed ${c.pushedAt
+        ? c.pushedAt.slice(0, 10)
+        : 'unknown'}`)
+    }
     if (discover.count > DISCOVER_LIST_CAP)
       lines.push(`- …and ${discover.count - DISCOVER_LIST_CAP} more (run \`pnpm cli content discover\`)`)
     lines.push('')
@@ -119,7 +122,11 @@ function runCliJson(args: string[], env: NodeJS.ProcessEnv): { json: string, exi
   let output = ''
   let exitCode = 0
   try {
-    output = execFileSync('./scripts/cli.sh', args, { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
+    output = execFileSync('./scripts/cli.sh', args, {
+      env,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'inherit'],
+    })
   }
   catch (error) {
     const err = error as { status?: number, stdout?: string }
@@ -127,7 +134,12 @@ function runCliJson(args: string[], env: NodeJS.ProcessEnv): { json: string, exi
     output = err.stdout ?? ''
   }
   const jsonStart = output.search(JSON_LINE_START_REGEX)
-  return { json: jsonStart >= 0 ? output.slice(jsonStart) : '', exitCode }
+  return {
+    json: jsonStart >= 0
+      ? output.slice(jsonStart)
+      : '',
+    exitCode,
+  }
 }
 
 /**
@@ -163,7 +175,12 @@ function main(): void {
   // Fail fast with a helpful message if Pocketbase isn't up
   const pbUrl = process.env.PB_URL || 'http://localhost:8090'
   try {
-    execFileSync('curl', ['-sf', '-o', '/dev/null', `${pbUrl}/api/health`], { stdio: 'ignore' })
+    execFileSync('curl', [
+      '-sf',
+      '-o',
+      '/dev/null',
+      `${pbUrl}/api/health`,
+    ], { stdio: 'ignore' })
   }
   catch {
     console.error(`Pocketbase is not reachable at ${pbUrl}.`)
@@ -175,7 +192,10 @@ function main(): void {
   const env = { ...process.env }
   if (!env.GITHUB_TOKEN) {
     try {
-      env.GITHUB_TOKEN = execSync('gh auth token', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+      env.GITHUB_TOKEN = execSync('gh auth token', {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim()
       console.error('Using GitHub token from `gh auth token`')
     }
     catch {
@@ -184,7 +204,14 @@ function main(): void {
   }
 
   console.error(`Checking mitre GitHub for updates${dryRun ? ' (dry run)' : ''}...`)
-  const syncArgs = ['content', 'sync', '--json', ...(dryRun ? ['--dry-run'] : [])]
+  const syncArgs = [
+    'content',
+    'sync',
+    '--json',
+    ...(dryRun
+      ? ['--dry-run']
+      : []),
+  ]
   const syncResult = runCliJson(syncArgs, env)
   const sync = parseReportOrDie<SyncReport>('content sync', syncResult, isSyncReport)
 
@@ -194,7 +221,9 @@ function main(): void {
 
   if (!dryRun) {
     console.error('Exporting database to diffable/...')
-    execSync('./scripts/export-db.sh', { stdio: ['ignore', 'ignore', 'inherit'] })
+    execSync('./scripts/export-db.sh', {
+      stdio: ['ignore', 'ignore', 'inherit'],
+    })
   }
 
   console.log(buildRefreshReport(sync, discover))
@@ -205,7 +234,9 @@ function main(): void {
   }
 
   // Non-zero only when sync recorded errors — drift and warnings are normal
-  process.exit(sync.summary.errors > 0 ? 1 : 0)
+  process.exit(sync.summary.errors > 0
+    ? 1
+    : 0)
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('content-refresh.ts')) {

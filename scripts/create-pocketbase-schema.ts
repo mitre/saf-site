@@ -28,7 +28,12 @@ async function createCollections() {
       fields: [
         { name: 'description', type: 'text', required: false },
         { name: 'category', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, max: 50 },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          max: 50,
+        },
       ],
     })
 
@@ -42,7 +47,12 @@ async function createCollections() {
         { name: 'description', type: 'text', required: false },
         { name: 'website', type: 'url', required: false },
         { name: 'logo', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 
@@ -54,7 +64,12 @@ async function createCollections() {
       schema: [
         { name: 'name', type: 'text', required: true },
         { name: 'description', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 
@@ -70,7 +85,12 @@ async function createCollections() {
         { name: 'logo', type: 'text', required: false },
         { name: 'category', type: 'text', required: false },
         { name: 'type', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 
@@ -88,7 +108,12 @@ async function createCollections() {
         { name: 'vendor', type: 'text', required: false },
         { name: 'version', type: 'text', required: false },
         { name: 'logo', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 
@@ -109,7 +134,12 @@ async function createCollections() {
         { name: 'short_description', type: 'text', required: false },
         { name: 'requirements', type: 'text', required: false },
         { name: 'category', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 
@@ -131,7 +161,12 @@ async function createCollections() {
         { name: 'requirements', type: 'text', required: false },
         { name: 'category', type: 'text', required: false },
         { name: 'difficulty', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 
@@ -148,7 +183,12 @@ async function createCollections() {
         { name: 'logo', type: 'text', required: false },
         { name: 'github', type: 'url', required: false },
         { name: 'category', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 
@@ -161,7 +201,12 @@ async function createCollections() {
         { name: 'name', type: 'text', required: true },
         { name: 'description', type: 'text', required: false },
         { name: 'category', type: 'text', required: false },
-        { name: 'status', type: 'text', required: true, options: { max: 50 } },
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+          options: { max: 50 },
+        },
       ],
     })
 

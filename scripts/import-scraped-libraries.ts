@@ -181,7 +181,9 @@ async function importLibrary(item: ScrapedLibrary): Promise<'imported' | 'skippe
     return isDraft ? 'draft' : 'imported'
   }
   catch (error: any) {
-    const details = error.response?.data ? JSON.stringify(error.response.data) : error.message
+    const details = error.response?.data
+      ? JSON.stringify(error.response.data)
+      : error.message
     console.error(`  ✗ ${item.name}: ${details}`)
     return 'error'
   }

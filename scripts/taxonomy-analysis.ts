@@ -6,7 +6,10 @@ await pb.admins.authWithPassword('admin@localhost.com', 'test1234567')
 
 const profiles = await pb.collection('profiles').getFullList()
 const hardening = await pb.collection('hardening_profiles').getFullList()
-const all = [...profiles, ...hardening]
+const all = [
+  ...profiles,
+  ...hardening,
+]
 
 console.log('='.repeat(80))
 console.log('TAXONOMY ANALYSIS: Design vs Reality')

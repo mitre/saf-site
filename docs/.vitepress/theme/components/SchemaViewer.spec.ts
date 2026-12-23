@@ -9,7 +9,9 @@ import SchemaViewer from './SchemaViewer.vue'
 vi.mock('vue3-json-viewer', () => ({
   JsonViewer: defineComponent({
     name: 'JsonViewerStub',
-    props: { value: { type: null, default: null } },
+    props: {
+      value: { type: null, default: null },
+    },
     setup: props => () => h('pre', { 'data-testid': 'json' }, JSON.stringify(props.value)),
   }),
 }))
@@ -22,7 +24,13 @@ const SCHEMA = {
     statistics: { $ref: '#/definitions/Statistics' },
   },
   definitions: {
-    Platform: { type: 'object', title: 'Platform schema', properties: { name: { type: 'string' } } },
+    Platform: {
+      type: 'object',
+      title: 'Platform schema',
+      properties: {
+        name: { type: 'string' },
+      },
+    },
     Statistics: { type: 'object', title: 'Statistics schema' },
   },
 }
@@ -42,7 +50,9 @@ function stubFetch() {
 
 async function mountReady(props: Record<string, unknown>) {
   stubFetch()
-  const wrapper = mount(SchemaViewer, { props: { src: '/schema.json', ...props } })
+  const wrapper = mount(SchemaViewer, {
+    props: { src: '/schema.json', ...props },
+  })
   // onMounted does a dynamic import (needs a macrotask, so flushPromises alone
   // isn't enough) then fetches + parses the schema. Wait for loading to clear.
   await vi.waitFor(() => expect(wrapper.find('.schema-viewer-loading').exists()).toBe(false))
@@ -97,7 +107,9 @@ describe('schemaViewer with tabs', () => {
 
   it('surfaces a fetch failure as an error message', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404 })))
-    const wrapper = mount(SchemaViewer, { props: { src: '/missing.json', tabs: TABS } })
+    const wrapper = mount(SchemaViewer, {
+      props: { src: '/missing.json', tabs: TABS },
+    })
 
     await vi.waitFor(() => expect(wrapper.find('.schema-viewer-error').exists()).toBe(true))
     expect(wrapper.find('.schema-viewer-error').text()).toContain('404')

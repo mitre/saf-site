@@ -97,7 +97,9 @@ const sampleContent = [
     vendor_name: 'MITRE',
     standard_name: '',
     standard_short_name: '',
-    packages: [{ registry: 'npm', name: '@mitre/hdf-converters' }],
+    packages: [
+      { registry: 'npm', name: '@mitre/hdf-converters' },
+    ],
   },
 ]
 
@@ -557,7 +559,11 @@ const FamilyBrowseWrapper = defineComponent({
 
 describe('content Browse target family filtering', () => {
   const mountFamily = () => mount(FamilyBrowseWrapper, {
-    global: { stubs: { 'router-link': { template: '<a><slot /></a>' } } },
+    global: {
+      stubs: {
+        'router-link': { template: '<a><slot /></a>' },
+      },
+    },
   })
 
   async function selectTarget(wrapper: ReturnType<typeof mountFamily>, target: string) {

@@ -5,7 +5,7 @@ aside: false
 ---
 
 <script setup>
-import { Grid3X3, Rows3, Settings, Palette, ArrowRight } from 'lucide-vue-next'
+import { Grid3X3, Rows3, Settings, Palette, ArrowRight } from '@lucide/vue'
 
 const techPartners = [
   { name: 'Oracle', href: 'https://oracle.com' },

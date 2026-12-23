@@ -82,7 +82,10 @@ export function parseGitHubUrl(url: string): { owner: string, repo: string } | n
   for (const pattern of patterns) {
     const match = url.match(pattern)
     if (match) {
-      return { owner: match[1], repo: match[2].replace(/\.git$/, '') }
+      return {
+        owner: match[1],
+        repo: match[2].replace(/\.git$/, ''),
+      }
     }
   }
 
@@ -121,7 +124,9 @@ export async function fetchRepoInfo(owner: string, repo: string): Promise<RepoIn
  * failure throws in the same format as fetchRepoInfo.
  */
 async function fetchGitHubJson<T>(url: string): Promise<T | null> {
-  const response = await fetch(url, { headers: getGitHubHeaders() })
+  const response = await fetch(url, {
+    headers: getGitHubHeaders(),
+  })
 
   if (response.ok) {
     return await response.json() as T
@@ -255,7 +260,9 @@ export async function fetchInspecYml(
   branch = 'main',
   path?: string,
 ): Promise<InspecProfile | null> {
-  const filePath = path ? `${path.replace(/\/$/, '')}/inspec.yml` : 'inspec.yml'
+  const filePath = path
+    ? `${path.replace(/\/$/, '')}/inspec.yml`
+    : 'inspec.yml'
   const content = await fetchRawFile(owner, repo, filePath, branch)
 
   if (!content) {

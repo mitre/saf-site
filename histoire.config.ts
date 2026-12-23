@@ -4,7 +4,9 @@ import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'histoire'
 
 export default defineConfig({
-  plugins: [HstVue()],
+  plugins: [
+    HstVue(),
+  ],
 
   // Setup file for Tailwind CSS and theme
   setupFile: 'docs/.vitepress/theme/histoire.setup.ts',
@@ -47,11 +49,18 @@ export default defineConfig({
 
   // Vite configuration for path aliases and public dir
   vite: {
-    plugins: [vue(), tailwindcss()],
+    plugins: [
+      vue(),
+      tailwindcss(),
+    ],
     publicDir: 'docs/public',
     resolve: {
       alias: {
         '@': '/docs/.vitepress/theme',
+        // Histoire renders components outside VitePress, so alias 'vitepress'
+        // to a lightweight browser shim instead of pulling vitepress's Node
+        // server entry (dist/node/index.js) or virtual @siteData modules.
+        'vitepress': '/docs/.vitepress/theme/histoire-vitepress-shim.ts',
       },
     },
     server: {

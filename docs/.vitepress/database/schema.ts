@@ -619,7 +619,9 @@ export const contentCapabilities = sqliteTable('content_capabilities', {
   contentId: text('content_id').notNull().references(() => content.id, { onDelete: 'cascade' }),
   capabilityId: text('capability_id').notNull().references(() => capabilities.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.contentId, table.capabilityId] }),
+  pk: primaryKey({
+    columns: [table.contentId, table.capabilityId],
+  }),
 }))
 
 /**
@@ -629,7 +631,9 @@ export const contentTags = sqliteTable('content_tags', {
   contentId: text('content_id').notNull().references(() => content.id, { onDelete: 'cascade' }),
   tagId: text('tag_id').notNull().references(() => tags.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.contentId, table.tagId] }),
+  pk: primaryKey({
+    columns: [table.contentId, table.tagId],
+  }),
 }))
 
 /**
@@ -640,7 +644,9 @@ export const contentRelationships = sqliteTable('content_relationships', {
   relatedContentId: text('related_content_id').notNull().references(() => content.id, { onDelete: 'cascade' }),
   relationshipType: text('relationship_type').notNull(), // validates, hardens, complements
 }, table => ({
-  pk: primaryKey({ columns: [table.contentId, table.relatedContentId] }),
+  pk: primaryKey({
+    columns: [table.contentId, table.relatedContentId],
+  }),
 }))
 
 /**
@@ -650,7 +656,9 @@ export const toolCapabilities = sqliteTable('tool_capabilities', {
   toolId: text('tool_id').notNull().references(() => tools.id, { onDelete: 'cascade' }),
   capabilityId: text('capability_id').notNull().references(() => capabilities.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.toolId, table.capabilityId] }),
+  pk: primaryKey({
+    columns: [table.toolId, table.capabilityId],
+  }),
 }))
 
 /**
@@ -660,7 +668,9 @@ export const toolTags = sqliteTable('tool_tags', {
   toolId: text('tool_id').notNull().references(() => tools.id, { onDelete: 'cascade' }),
   tagId: text('tag_id').notNull().references(() => tags.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.toolId, table.tagId] }),
+  pk: primaryKey({
+    columns: [table.toolId, table.tagId],
+  }),
 }))
 
 /**
@@ -670,7 +680,9 @@ export const distributionCapabilities = sqliteTable('distribution_capabilities',
   distributionId: text('distribution_id').notNull().references(() => distributions.id, { onDelete: 'cascade' }),
   capabilityId: text('capability_id').notNull().references(() => capabilities.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.distributionId, table.capabilityId] }),
+  pk: primaryKey({
+    columns: [table.distributionId, table.capabilityId],
+  }),
 }))
 
 /**
@@ -680,7 +692,9 @@ export const distributionTags = sqliteTable('distribution_tags', {
   distributionId: text('distribution_id').notNull().references(() => distributions.id, { onDelete: 'cascade' }),
   tagId: text('tag_id').notNull().references(() => tags.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.distributionId, table.tagId] }),
+  pk: primaryKey({
+    columns: [table.distributionId, table.tagId],
+  }),
 }))
 
 /**
@@ -690,7 +704,9 @@ export const courseCapabilities = sqliteTable('course_capabilities', {
   courseId: text('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
   capabilityId: text('capability_id').notNull().references(() => capabilities.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.courseId, table.capabilityId] }),
+  pk: primaryKey({
+    columns: [table.courseId, table.capabilityId],
+  }),
 }))
 
 /**
@@ -700,7 +716,9 @@ export const courseTools = sqliteTable('course_tools', {
   courseId: text('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
   toolId: text('tool_id').notNull().references(() => tools.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.courseId, table.toolId] }),
+  pk: primaryKey({
+    columns: [table.courseId, table.toolId],
+  }),
 }))
 
 /**
@@ -710,7 +728,9 @@ export const courseTags = sqliteTable('course_tags', {
   courseId: text('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
   tagId: text('tag_id').notNull().references(() => tags.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.courseId, table.tagId] }),
+  pk: primaryKey({
+    columns: [table.courseId, table.tagId],
+  }),
 }))
 
 /**
@@ -720,7 +740,9 @@ export const mediaCapabilities = sqliteTable('media_capabilities', {
   mediaId: text('media_id').notNull().references(() => media.id, { onDelete: 'cascade' }),
   capabilityId: text('capability_id').notNull().references(() => capabilities.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.mediaId, table.capabilityId] }),
+  pk: primaryKey({
+    columns: [table.mediaId, table.capabilityId],
+  }),
 }))
 
 /**
@@ -730,7 +752,9 @@ export const mediaTags = sqliteTable('media_tags', {
   mediaId: text('media_id').notNull().references(() => media.id, { onDelete: 'cascade' }),
   tagId: text('tag_id').notNull().references(() => tags.id, { onDelete: 'cascade' }),
 }, table => ({
-  pk: primaryKey({ columns: [table.mediaId, table.tagId] }),
+  pk: primaryKey({
+    columns: [table.mediaId, table.tagId],
+  }),
 }))
 
 // ============================================================================

@@ -370,7 +370,9 @@ describe('listContent', () => {
       }),
     }
 
-    await listContent({ expand: ['target', 'standard', 'vendor'] }, mockPb as any)
+    await listContent({
+      expand: ['target', 'standard', 'vendor'],
+    }, mockPb as any)
 
     expect(mockGetFullList).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -701,7 +703,9 @@ describe('updateContent releaseDate mapping', () => {
 
 describe('upsertContentRelease', () => {
   it('creates a new latest release row and clears the prior latest', async () => {
-    const mockGetFullList = vi.fn().mockResolvedValue([{ id: 'rel-old', slug: 'rhel-9-stig-v1-0-0' }])
+    const mockGetFullList = vi.fn().mockResolvedValue([
+      { id: 'rel-old', slug: 'rhel-9-stig-v1-0-0' },
+    ])
     const mockGetFirstListItem = vi.fn().mockRejectedValue(new Error('not found'))
     const mockUpdate = vi.fn().mockResolvedValue({})
     const mockCreate = vi.fn().mockResolvedValue({ id: 'rel-new' })
@@ -733,7 +737,9 @@ describe('upsertContentRelease', () => {
   })
 
   it('updates the existing row when the release slug already exists, without flipping itself', async () => {
-    const mockGetFullList = vi.fn().mockResolvedValue([{ id: 'rel-same', slug: 'rhel-9-stig-v1-2-0' }])
+    const mockGetFullList = vi.fn().mockResolvedValue([
+      { id: 'rel-same', slug: 'rhel-9-stig-v1-2-0' },
+    ])
     const mockGetFirstListItem = vi.fn().mockResolvedValue({ id: 'rel-same', slug: 'rhel-9-stig-v1-2-0' })
     const mockUpdate = vi.fn().mockResolvedValue({})
     const mockCreate = vi.fn()

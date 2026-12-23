@@ -296,13 +296,48 @@ async function migrateTechnologies() {
 // ============================================================================
 
 const CATEGORIES = [
-  { name: 'Operating System', slug: 'os', description: 'Desktop and server operating systems', icon: 'i-heroicons-computer-desktop' },
-  { name: 'Database', slug: 'database', description: 'Relational and NoSQL databases', icon: 'i-heroicons-circle-stack' },
-  { name: 'Container', slug: 'container', description: 'Container platforms and orchestration', icon: 'i-heroicons-cube' },
-  { name: 'Cloud', slug: 'cloud', description: 'Cloud platforms and services', icon: 'i-heroicons-cloud' },
-  { name: 'Network', slug: 'network', description: 'Network devices and infrastructure', icon: 'i-heroicons-globe-alt' },
-  { name: 'Application', slug: 'application', description: 'Application servers and middleware', icon: 'i-heroicons-window' },
-  { name: 'Web Server', slug: 'web-server', description: 'Web servers and reverse proxies', icon: 'i-heroicons-server' },
+  {
+    name: 'Operating System',
+    slug: 'os',
+    description: 'Desktop and server operating systems',
+    icon: 'i-heroicons-computer-desktop',
+  },
+  {
+    name: 'Database',
+    slug: 'database',
+    description: 'Relational and NoSQL databases',
+    icon: 'i-heroicons-circle-stack',
+  },
+  {
+    name: 'Container',
+    slug: 'container',
+    description: 'Container platforms and orchestration',
+    icon: 'i-heroicons-cube',
+  },
+  {
+    name: 'Cloud',
+    slug: 'cloud',
+    description: 'Cloud platforms and services',
+    icon: 'i-heroicons-cloud',
+  },
+  {
+    name: 'Network',
+    slug: 'network',
+    description: 'Network devices and infrastructure',
+    icon: 'i-heroicons-globe-alt',
+  },
+  {
+    name: 'Application',
+    slug: 'application',
+    description: 'Application servers and middleware',
+    icon: 'i-heroicons-window',
+  },
+  {
+    name: 'Web Server',
+    slug: 'web-server',
+    description: 'Web servers and reverse proxies',
+    icon: 'i-heroicons-server',
+  },
 ]
 
 const categoryIds: Record<string, string> = {}
@@ -346,40 +381,85 @@ function inferTargetFromProfile(profileName: string): { name: string, slug: stri
   // Operating Systems
   if (name.includes('rhel') || name.includes('red hat')) {
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-    return { name: `Red Hat Enterprise Linux ${version}`, slug: `rhel-${version}`, category: 'os', vendor: 'red-hat' }
+    return {
+      name: `Red Hat Enterprise Linux ${version}`,
+      slug: `rhel-${version}`,
+      category: 'os',
+      vendor: 'red-hat',
+    }
   }
   if (name.includes('ubuntu')) {
     const version = name.match(MAJOR_MINOR_VERSION_REGEX)?.[1] || ''
-    return { name: `Ubuntu ${version}`, slug: `ubuntu-${version.replace('.', '')}`, category: 'os', vendor: 'canonical' }
+    return {
+      name: `Ubuntu ${version}`,
+      slug: `ubuntu-${version.replace('.', '')}`,
+      category: 'os',
+      vendor: 'canonical',
+    }
   }
   if (name.includes('windows')) {
     if (name.includes('server')) {
       const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-      return { name: `Windows Server ${version}`, slug: `windows-server-${version}`, category: 'os', vendor: 'microsoft' }
+      return {
+        name: `Windows Server ${version}`,
+        slug: `windows-server-${version}`,
+        category: 'os',
+        vendor: 'microsoft',
+      }
     }
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-    return { name: `Windows ${version}`, slug: `windows-${version}`, category: 'os', vendor: 'microsoft' }
+    return {
+      name: `Windows ${version}`,
+      slug: `windows-${version}`,
+      category: 'os',
+      vendor: 'microsoft',
+    }
   }
   if (name.includes('oracle linux')) {
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-    return { name: `Oracle Linux ${version}`, slug: `oracle-linux-${version}`, category: 'os', vendor: 'oracle' }
+    return {
+      name: `Oracle Linux ${version}`,
+      slug: `oracle-linux-${version}`,
+      category: 'os',
+      vendor: 'oracle',
+    }
   }
   if (name.includes('suse') || name.includes('sles')) {
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-    return { name: `SUSE Linux Enterprise ${version}`, slug: `sles-${version}`, category: 'os', vendor: 'suse' }
+    return {
+      name: `SUSE Linux Enterprise ${version}`,
+      slug: `sles-${version}`,
+      category: 'os',
+      vendor: 'suse',
+    }
   }
   if (name.includes('amazon linux')) {
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || '2'
-    return { name: `Amazon Linux ${version}`, slug: `amazon-linux-${version}`, category: 'os', vendor: 'amazon' }
+    return {
+      name: `Amazon Linux ${version}`,
+      slug: `amazon-linux-${version}`,
+      category: 'os',
+      vendor: 'amazon',
+    }
   }
   if (name.includes('macos') || name.includes('mac os')) {
-    return { name: 'macOS', slug: 'macos', category: 'os', vendor: 'apple' }
+    return {
+      name: 'macOS',
+      slug: 'macos',
+      category: 'os',
+      vendor: 'apple',
+    }
   }
 
   // Databases
   if (name.includes('mysql')) {
     const version = name.match(MAJOR_MINOR_VERSION_REGEX)?.[1] || name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-    return { name: `MySQL ${version}`, slug: `mysql-${version.replace('.', '')}`, category: 'database', vendor: 'oracle' }
+    return {
+      name: `MySQL ${version}`,
+      slug: `mysql-${version.replace('.', '')}`,
+      category: 'database',
+      vendor: 'oracle',
+    }
   }
   if (name.includes('postgresql') || name.includes('postgres')) {
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
@@ -387,20 +467,40 @@ function inferTargetFromProfile(profileName: string): { name: string, slug: stri
   }
   if (name.includes('mongodb')) {
     const version = name.match(MAJOR_MINOR_VERSION_REGEX)?.[1] || ''
-    return { name: `MongoDB ${version}`, slug: `mongodb-${version.replace('.', '')}`, category: 'database', vendor: 'mongodb' }
+    return {
+      name: `MongoDB ${version}`,
+      slug: `mongodb-${version.replace('.', '')}`,
+      category: 'database',
+      vendor: 'mongodb',
+    }
   }
   if (name.includes('oracle') && name.includes('database')) {
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-    return { name: `Oracle Database ${version}`, slug: `oracle-db-${version}`, category: 'database', vendor: 'oracle' }
+    return {
+      name: `Oracle Database ${version}`,
+      slug: `oracle-db-${version}`,
+      category: 'database',
+      vendor: 'oracle',
+    }
   }
   if (name.includes('sql server') || name.includes('mssql')) {
     const version = name.match(MAJOR_VERSION_REGEX)?.[1] || ''
-    return { name: `Microsoft SQL Server ${version}`, slug: `mssql-${version}`, category: 'database', vendor: 'microsoft' }
+    return {
+      name: `Microsoft SQL Server ${version}`,
+      slug: `mssql-${version}`,
+      category: 'database',
+      vendor: 'microsoft',
+    }
   }
 
   // Containers
   if (name.includes('docker')) {
-    return { name: 'Docker', slug: 'docker', category: 'container', vendor: 'docker' }
+    return {
+      name: 'Docker',
+      slug: 'docker',
+      category: 'container',
+      vendor: 'docker',
+    }
   }
   if (name.includes('kubernetes') || name.includes('k8s')) {
     return { name: 'Kubernetes', slug: 'kubernetes', category: 'container' }
@@ -408,13 +508,28 @@ function inferTargetFromProfile(profileName: string): { name: string, slug: stri
 
   // Cloud
   if (name.includes('aws') || name.includes('amazon web')) {
-    return { name: 'Amazon Web Services', slug: 'aws', category: 'cloud', vendor: 'amazon' }
+    return {
+      name: 'Amazon Web Services',
+      slug: 'aws',
+      category: 'cloud',
+      vendor: 'amazon',
+    }
   }
   if (name.includes('azure')) {
-    return { name: 'Microsoft Azure', slug: 'azure', category: 'cloud', vendor: 'microsoft' }
+    return {
+      name: 'Microsoft Azure',
+      slug: 'azure',
+      category: 'cloud',
+      vendor: 'microsoft',
+    }
   }
   if (name.includes('gcp') || name.includes('google cloud')) {
-    return { name: 'Google Cloud Platform', slug: 'gcp', category: 'cloud', vendor: 'google' }
+    return {
+      name: 'Google Cloud Platform',
+      slug: 'gcp',
+      category: 'cloud',
+      vendor: 'google',
+    }
   }
 
   // Web Servers
@@ -428,18 +543,38 @@ function inferTargetFromProfile(profileName: string): { name: string, slug: stri
     return { name: 'Apache Tomcat', slug: 'tomcat', category: 'application' }
   }
   if (name.includes('iis')) {
-    return { name: 'Microsoft IIS', slug: 'iis', category: 'web-server', vendor: 'microsoft' }
+    return {
+      name: 'Microsoft IIS',
+      slug: 'iis',
+      category: 'web-server',
+      vendor: 'microsoft',
+    }
   }
 
   // Network
   if (name.includes('cisco')) {
-    return { name: 'Cisco IOS', slug: 'cisco-ios', category: 'network', vendor: 'cisco' }
+    return {
+      name: 'Cisco IOS',
+      slug: 'cisco-ios',
+      category: 'network',
+      vendor: 'cisco',
+    }
   }
   if (name.includes('palo alto')) {
-    return { name: 'Palo Alto Networks', slug: 'palo-alto', category: 'network', vendor: 'palo-alto' }
+    return {
+      name: 'Palo Alto Networks',
+      slug: 'palo-alto',
+      category: 'network',
+      vendor: 'palo-alto',
+    }
   }
   if (name.includes('juniper')) {
-    return { name: 'Juniper', slug: 'juniper', category: 'network', vendor: 'juniper' }
+    return {
+      name: 'Juniper',
+      slug: 'juniper',
+      category: 'network',
+      vendor: 'juniper',
+    }
   }
 
   return null
@@ -455,7 +590,10 @@ async function createTargets() {
   const profiles = JSON.parse(fs.readFileSync(path.join(EXPORT_DIR, 'profiles.json'), 'utf-8'))
   const hardening = JSON.parse(fs.readFileSync(path.join(EXPORT_DIR, 'hardening_profiles.json'), 'utf-8'))
 
-  const allProfiles = [...profiles, ...hardening]
+  const allProfiles = [
+    ...profiles,
+    ...hardening,
+  ]
 
   for (const profile of allProfiles) {
     const targetInfo = inferTargetFromProfile(profile.name)

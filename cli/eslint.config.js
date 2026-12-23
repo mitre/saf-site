@@ -23,10 +23,13 @@ export default antfu({
     'no-console': 'off',
 
     // Allow unused vars prefixed with _
-    'unused-imports/no-unused-vars': ['error', {
-      argsIgnorePattern: '^_',
-      varsIgnorePattern: '^_',
-    }],
+    'unused-imports/no-unused-vars': [
+      'error',
+      {
+        argsIgnorePattern: '^_',
+        varsIgnorePattern: '^_',
+      },
+    ],
 
     // CLI uses process/Buffer globals - standard Node.js practice
     'node/prefer-global/process': 'off',

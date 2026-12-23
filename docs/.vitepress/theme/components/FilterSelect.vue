@@ -51,7 +51,9 @@ const triggerId = useId()
  */
 function normalizeOptions(options: string[] | FilterOption[]): FilterOption[] {
   return options.map(opt =>
-    typeof opt === 'string' ? { value: opt, label: opt } : opt,
+    typeof opt === 'string'
+      ? { value: opt, label: opt }
+      : opt,
   )
 }
 </script>

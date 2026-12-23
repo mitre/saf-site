@@ -84,7 +84,12 @@ const orgCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'org_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'description', type: 'text', required: false },
     { name: 'website', type: 'text', required: false },
     { name: 'logo', type: 'text', required: false },
@@ -101,7 +106,12 @@ const techCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'tech_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'description', type: 'text', required: false },
     { name: 'website', type: 'text', required: false },
     { name: 'logo', type: 'text', required: false },
@@ -120,7 +130,12 @@ const standardsCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'standard_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'description', type: 'text', required: false },
     { name: 'website', type: 'text', required: false },
     { name: 'type', type: 'text', required: false },
@@ -141,7 +156,12 @@ const capabilitiesCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'capability_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'description', type: 'text', required: false },
     { name: 'category', type: 'text', required: false },
     { name: 'status', type: 'text', required: false },
@@ -161,7 +181,12 @@ const teamsCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'team_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'description', type: 'text', required: false },
     {
       name: 'organization',
@@ -184,7 +209,12 @@ const profilesCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'profile_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'version', type: 'text', required: false },
     { name: 'platform', type: 'text', required: false },
     { name: 'framework', type: 'text', required: false },
@@ -240,7 +270,12 @@ const hardeningCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'hardening_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'version', type: 'text', required: false },
     { name: 'platform', type: 'text', required: false },
     { name: 'type', type: 'text', required: false },
@@ -297,7 +332,12 @@ const toolsCollection = await pb.collections.create({
   type: 'base',
   fields: [
     { name: 'tool_id', type: 'text', required: true },
-    { name: 'name', type: 'text', required: true, options: { min: 1, max: 200 } },
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      options: { min: 1, max: 200 },
+    },
     { name: 'version', type: 'text', required: false },
     { name: 'description', type: 'text', required: false },
     { name: 'website', type: 'text', required: false },

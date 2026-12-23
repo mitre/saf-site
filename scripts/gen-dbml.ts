@@ -41,7 +41,9 @@ export function findAllRefs(schemaContent: string): string[] {
   for (const [varName, tableName] of tables) {
     const tableStart = schemaContent.indexOf(`export const ${varName} = sqliteTable`)
     const nextExport = schemaContent.indexOf('export const', tableStart + 1)
-    const tableBlock = schemaContent.slice(tableStart, nextExport > 0 ? nextExport : undefined)
+    const tableBlock = schemaContent.slice(tableStart, nextExport > 0
+      ? nextExport
+      : undefined)
 
     for (const refMatch of tableBlock.matchAll(REF_DEF_REGEX)) {
       const fieldName = refMatch[1]
@@ -66,17 +68,38 @@ export function generateTableGroups(schemaContent: string): string {
 
   // Group by prefix/pattern
   const coreContent = allTables.filter(t =>
-    ['content', 'targets', 'standards', 'technologies', 'organizations', 'teams', 'categories', 'capabilities', 'tags'].includes(t)
+    [
+      'content',
+      'targets',
+      'standards',
+      'technologies',
+      'organizations',
+      'teams',
+      'categories',
+      'capabilities',
+      'tags',
+    ].includes(t)
     || t.startsWith('content_'),
   )
 
   const tools = allTables.filter(t =>
-    ['tools', 'tool_types', 'distributions', 'distribution_types', 'registries'].includes(t)
+    [
+      'tools',
+      'tool_types',
+      'distributions',
+      'distribution_types',
+      'registries',
+    ].includes(t)
     || t.startsWith('tool_') || t.startsWith('distribution_'),
   )
 
   const learning = allTables.filter(t =>
-    ['courses', 'media', 'resource_types', 'media_types'].includes(t)
+    [
+      'courses',
+      'media',
+      'resource_types',
+      'media_types',
+    ].includes(t)
     || t.startsWith('course_') || t.startsWith('media_'),
   )
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ToolItem } from '../../loaders/tools.data'
-import { BookOpen, Github } from 'lucide-vue-next'
+import { BookOpen } from '@lucide/vue'
 import { withBase } from 'vitepress'
 import { computed } from 'vue'
 import AppDeploymentCard from './AppDeploymentCard.vue'
@@ -100,7 +100,7 @@ function distHeroLabel(dist: typeof props.tool.distributions[0]): string {
             size="lg"
             class="flex items-center gap-2 no-underline"
           >
-            <Github :size="20" />
+            <BrandIcon name="github" :size="20" decorative />
             View on GitHub
           </Button>
 

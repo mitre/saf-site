@@ -25,7 +25,9 @@ const WIDE = [960, 1024, 1180, 1280, 1440, 1920]
 async function navOverflowX(page: import('@playwright/test').Page) {
   return page.evaluate(() => {
     const nav = document.querySelector('.VPNav')
-    return nav ? getComputedStyle(nav).overflowX : null
+    return nav
+      ? getComputedStyle(nav).overflowX
+      : null
   })
 }
 
@@ -41,7 +43,10 @@ test.describe('navbar dropdown is not clipped by the nav', () => {
     })
   }
 
-  for (const width of [...NARROW, ...WIDE]) {
+  for (const width of [
+    ...NARROW,
+    ...WIDE,
+  ]) {
     test(`no horizontal scrollbar at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/')
@@ -65,14 +70,18 @@ test.describe('navbar dropdown is not clipped by the nav', () => {
     // The menu fades in over 0.25s; wait for the transition to settle rather
     // than sampling mid-flight and reading the start-of-transition opacity.
     await page.waitForFunction(() => {
-      const fly = [...document.querySelectorAll('.VPNavBarMenu .VPFlyout')]
+      const fly = [
+        ...document.querySelectorAll('.VPNavBarMenu .VPFlyout'),
+      ]
         .find(f => f.textContent?.trim().startsWith('Framework'))
       const menu = fly?.querySelector('.menu')
       return !!menu && getComputedStyle(menu).opacity === '1'
     }, undefined, { timeout: 5000 })
 
     const geometry = await page.evaluate(() => {
-      const fly = [...document.querySelectorAll('.VPNavBarMenu .VPFlyout')]
+      const fly = [
+        ...document.querySelectorAll('.VPNavBarMenu .VPFlyout'),
+      ]
         .find(f => f.textContent?.trim().startsWith('Framework'))
       const menu = fly?.querySelector('.menu')
       const nav = document.querySelector('.VPNav')

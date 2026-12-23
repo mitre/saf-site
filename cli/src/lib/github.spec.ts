@@ -611,23 +611,35 @@ describe('listOrgRepos', () => {
   it('returns repo name, url, description, and pushed date', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      json: async () => ([repoPayload('debian-13-stig-baseline')]),
+      json: async () => ([
+        repoPayload('debian-13-stig-baseline'),
+      ]),
     })
 
     const result = await listOrgRepos('mitre')
 
-    expect(result).toEqual([{
-      name: 'debian-13-stig-baseline',
-      htmlUrl: 'https://github.com/mitre/debian-13-stig-baseline',
-      description: 'Description of debian-13-stig-baseline',
-      pushedAt: '2026-08-01T00:00:00Z',
-    }])
+    expect(result).toEqual([
+      {
+        name: 'debian-13-stig-baseline',
+        htmlUrl: 'https://github.com/mitre/debian-13-stig-baseline',
+        description: 'Description of debian-13-stig-baseline',
+        pushedAt: '2026-08-01T00:00:00Z',
+      },
+    ])
   })
 
   it('follows pagination until a short page', async () => {
     const fullPage = Array.from({ length: 100 }, (_, i) => repoPayload(`repo-${i}`))
-    mockFetch.mockResolvedValueOnce({ ok: true, json: async () => fullPage })
-    mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ([repoPayload('repo-100')]) })
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => fullPage,
+    })
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ([
+        repoPayload('repo-100'),
+      ]),
+    })
 
     const result = await listOrgRepos('mitre')
 

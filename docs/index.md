@@ -19,7 +19,8 @@ hero:
 ---
 
 <script setup>
-import { DollarSign, Github, Users, BookText, Layers, Wrench } from 'lucide-vue-next'
+import { Icon } from '@iconify/vue'
+import { DollarSign, Users, BookText, Layers, Wrench } from '@lucide/vue'
 import { withBase } from 'vitepress'
 import PillarIcon from './.vitepress/theme/components/icons/PillarIcon.vue'
 import BrandIcon from './.vitepress/theme/components/icons/BrandIcon.vue'
@@ -70,7 +71,7 @@ const values = [
     description: 'All MITRE SAF content is free to use under the Apache 2 license. The Framework is currently in use by government sponsors, vendors, and private sector companies, tailoring content for their own organizational requirements.'
   },
   {
-    icon: Github,
+    iconify: 'simple-icons:github',
     title: 'Open Source',
     description: 'MITRE SAF hosts all source code for tools and test profiles publicly on GitHub. Organizations are free to use the code or its capabilities however required.'
   },
@@ -195,7 +196,8 @@ const getStartedCards = [
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
     <div v-for="value in values" :key="value.title" class="value-card">
       <div class="value-icon">
-        <component :is="value.icon" :size="48" :stroke-width="1.5" />
+        <Icon v-if="value.iconify" :icon="value.iconify" :width="48" :height="48" aria-hidden="true" />
+        <component :is="value.icon" v-else :size="48" :stroke-width="1.5" />
       </div>
       <h3 class="value-title">{{ value.title }}</h3>
       <p class="value-description">{{ value.description }}</p>

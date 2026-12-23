@@ -79,16 +79,22 @@ export default {
             description: r.description || '',
             content_type: r.content_type,
             pillar: r.expand?.primary_capability?.slug
-              || (r.content_type === 'validation' ? 'validate' : 'harden'),
+              || (r.content_type === 'validation'
+                ? 'validate'
+                : 'harden'),
             technology_name: r.expand?.technology?.name || '',
           }))
 
         // Extract pillar from primary_capability FK, fallback to content_type derivation
         const capability = record.expand?.primary_capability
         const pillar = capability?.slug
-          || (record.content_type === 'validation' ? 'validate' : 'harden')
+          || (record.content_type === 'validation'
+            ? 'validate'
+            : 'harden')
         const pillarName = capability?.name
-          || (record.content_type === 'validation' ? 'Validate' : 'Harden')
+          || (record.content_type === 'validation'
+            ? 'Validate'
+            : 'Harden')
 
         // Parse packages JSON (libraries only)
         let packages: PackageInfo[] | undefined

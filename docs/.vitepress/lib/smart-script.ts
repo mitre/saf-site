@@ -54,7 +54,10 @@ export function smartScriptDeep<T>(value: T, options: SmartScriptOptions = {}): 
     return value.map(item => smartScriptDeep(item, options)) as T
   if (value !== null && typeof value === 'object') {
     return Object.fromEntries(
-      Object.entries(value).map(([key, val]) => [key, smartScriptDeep(val, options)]),
+      Object.entries(value).map(([key, val]) => [
+        key,
+        smartScriptDeep(val, options),
+      ]),
     ) as T
   }
   return value

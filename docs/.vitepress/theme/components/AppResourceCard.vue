@@ -1,23 +1,13 @@
 <script setup lang="ts">
 import type { ToolResource } from '../../database/schema'
-import { BookOpen, Github } from 'lucide-vue-next'
-import { computed } from 'vue'
+import { BookOpen } from '@lucide/vue'
+import BrandIcon from './icons/BrandIcon.vue'
 
 interface Props {
   resource: ToolResource
 }
 
-const props = defineProps<Props>()
-
-// Map icon types to components
-const iconMap: Record<string, any> = {
-  'github': Github,
-  'book-open': BookOpen,
-}
-
-const IconComponent = computed(() => {
-  return props.resource.iconType ? iconMap[props.resource.iconType] : BookOpen
-})
+defineProps<Props>()
 </script>
 
 <template>
@@ -28,7 +18,8 @@ const IconComponent = computed(() => {
     class="resource-card"
   >
     <div class="card-header">
-      <component :is="IconComponent" :size="32" />
+      <BrandIcon v-if="resource.iconType === 'github'" name="github" :size="32" decorative />
+      <BookOpen v-else :size="32" />
       <h3>{{ resource.title }}</h3>
     </div>
     <p class="card-description">

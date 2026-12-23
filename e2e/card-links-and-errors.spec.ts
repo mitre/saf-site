@@ -26,7 +26,9 @@ test.describe('console hygiene and valid anchor nesting', () => {
     test(`${route} loads without console errors, page errors, or nested anchors`, async ({ page, baseURL }) => {
       const consoleErrors: string[] = []
       const pageErrors: string[] = []
-      const appOrigin = baseURL ? new URL(baseURL).origin : ''
+      const appOrigin = baseURL
+        ? new URL(baseURL).origin
+        : ''
 
       page.on('console', (msg) => {
         if (msg.type() !== 'error')
@@ -40,6 +42,15 @@ test.describe('console hygiene and valid anchor nesting', () => {
       page.on('pageerror', (err) => {
         pageErrors.push(err.message)
       })
+
+      // Stub third-party Osano consent script so its production-only CORS calls
+      // to consent.api.osano.com don't emit 403 noise on localhost.
+      await page.route('https://cmp.osano.com/**', route =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/javascript',
+          body: '',
+        }))
 
       const response = await page.goto(route, { waitUntil: 'load' })
       expect(response?.status(), `HTTP status for ${route}`).toBeLessThan(400)

@@ -29,14 +29,22 @@ const props = defineProps<{
 }>()
 
 // Valid pillar values for validation
-const validPillars = new Set<string>(['validate', 'harden', 'plan', 'normalize', 'visualize'])
+const validPillars = new Set<string>([
+  'validate',
+  'harden',
+  'plan',
+  'normalize',
+  'visualize',
+])
 
 // Use pillar field if available, fallback to content_type derivation
 const pillar = computed<PillarType>(() => {
   if (props.content.pillar && validPillars.has(props.content.pillar)) {
     return props.content.pillar as PillarType
   }
-  return props.content.content_type === 'validation' ? 'validate' : 'harden'
+  return props.content.content_type === 'validation'
+    ? 'validate'
+    : 'harden'
 })
 
 // For libraries without a target, show the first package name
