@@ -60,3 +60,6 @@ sync-branch: "beads-sync"
 # - linear.api-key
 # - github.org
 # - github.repo
+
+# This board lives on the shared Dolt server
+dolt.shared-server: true
