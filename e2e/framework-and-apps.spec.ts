@@ -9,8 +9,9 @@ import { expect, test } from '@playwright/test'
  * 2. The Heimdall tool card on `/framework/visualize` must display the Heimdall
  *    logo (`/icons/heimdall.svg`), not the generic MITRE M logo.
  * 3. Vulcan's demo links on `/apps/` and `/apps/vulcan` must point to the
- *    deployed production app (`https://saf-vulcan.mitre.org`), not the docs
- *    site (`https://vulcan.mitre.org`).
+ *    deployed production app (`https://saf-vulcan.mitre.org`), and its
+ *    documentation links on `/apps/vulcan` must point to the VitePress docs
+ *    site (`https://vulcan.mitre.org`), not the old GitHub wiki.
  */
 
 const FRAMEWORK_PILLARS = [
@@ -79,7 +80,7 @@ test('visualize page displays the Heimdall logo rather than the MITRE M logo', a
   await expect(heimdallLogo).toHaveAttribute('src', /\/icons\/heimdall\.svg$/)
 })
 
-test('vulcan demo links point to https://saf-vulcan.mitre.org', async ({ page }) => {
+test('vulcan demo and documentation links point to the right sites', async ({ page }) => {
   await page.goto('/apps/', { waitUntil: 'networkidle' })
   const appsDemoLink = page.locator('.app-card', { hasText: 'Vulcan' }).locator('a', { hasText: 'Try Demo' })
   await expect(appsDemoLink).toHaveAttribute('href', 'https://saf-vulcan.mitre.org')
@@ -87,4 +88,11 @@ test('vulcan demo links point to https://saf-vulcan.mitre.org', async ({ page })
   await page.goto('/apps/vulcan', { waitUntil: 'networkidle' })
   const detailDemoLink = page.locator('a', { hasText: 'Try Vulcan Demo' })
   await expect(detailDemoLink).toHaveAttribute('href', 'https://saf-vulcan.mitre.org')
+
+  // Hero CTA, From Source deployment card, and Resources card all link to the VitePress docs site
+  const docsLinks = page.locator('a', { hasText: /Documentation/ })
+  const count = await docsLinks.count()
+  expect(count).toBeGreaterThanOrEqual(3)
+  for (let i = 0; i < count; i++)
+    await expect(docsLinks.nth(i)).toHaveAttribute('href', 'https://vulcan.mitre.org')
 })
