@@ -16,6 +16,7 @@ const visualizeTools = [
 
 <PageSection
   orientation="horizontal"
+  ratio="wide-content"
   headline="SAF Framework"
   description="Security data is only valuable when stakeholders can understand it and act on it. The Visualize phase of the MITRE SAF™ transforms security test results into clear, actionable insights through interactive dashboards and comprehensive reporting. Whether you're presenting to executives, collaborating with development teams, or preparing for audits, MITRE Heimdall provides the visualization tools to communicate security posture effectively."
   :links="[
@@ -132,6 +133,11 @@ const visualizeTools = [
     align-items: center;
     justify-content: center;
     min-height: 300px;
+  }
+
+  .framework-desktop-icon svg {
+    max-width: 100%;
+    height: auto;
   }
 }
 </style>

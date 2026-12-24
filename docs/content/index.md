@@ -176,7 +176,7 @@ Security content for validation, hardening, and developer libraries across platf
 
 @media (max-width: 768px) {
   .content-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

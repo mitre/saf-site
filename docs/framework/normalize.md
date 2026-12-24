@@ -43,6 +43,7 @@ const toolCategories = [
 
 <PageSection
   orientation="horizontal"
+  ratio="wide-content"
   headline="SAF Framework"
   description="Security tools speak different languages. Nessus outputs XML, SonarQube produces JSON, SCAP tools generate XCCDF results - each with different schemas and structures. The Normalize phase of the MITRE SAF™ converts security scan results from dozens of different tools into a common format, enabling unified analysis, comparison, and visualization across your entire security toolchain."
   :links="[
@@ -229,6 +230,11 @@ toolset**. If you'd like a sneak preview of where OHDF is heading, take a look t
     align-items: center;
     justify-content: center;
     min-height: 300px;
+  }
+
+  .framework-desktop-icon svg {
+    max-width: 100%;
+    height: auto;
   }
 }
 

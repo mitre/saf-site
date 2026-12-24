@@ -12,6 +12,15 @@ import { ref } from 'vue'
 
 expect.extend(axeMatchers)
 
+// happy-dom's Response implementation lacks the standard Fetch API
+// Response.prototype.bytes() method, which shiki >=4.6 uses to decompress its
+// inlined Oniguruma WASM binary. Polyfill it per the WHATWG Fetch spec.
+if (typeof Response !== 'undefined' && typeof Response.prototype.bytes !== 'function') {
+  Response.prototype.bytes = async function bytes() {
+    return new Uint8Array(await this.arrayBuffer())
+  }
+}
+
 // Mock VitePress module - provides useData(), useRoute(), etc.
 // Components like BrandIcon use useData() for dark mode detection.
 vi.mock('vitepress', () => ({

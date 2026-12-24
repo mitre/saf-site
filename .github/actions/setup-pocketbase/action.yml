@@ -5,7 +5,7 @@ inputs:
   pocketbase-version:
     description: 'Pocketbase version to download'
     required: false
-    default: '0.36.0'
+    default: '0.40.6'
   start-server:
     description: 'Start Pocketbase server after setup'
     required: false
@@ -56,10 +56,14 @@ runs:
 
         mkdir -p "$PB_DIR"
 
-        # Skip if binary exists and works
+        # Skip if binary exists and matches the pinned version
         if [ -f "$PB_BINARY" ] && "$PB_BINARY" --version &>/dev/null; then
-          echo "✅ Pocketbase already installed: $($PB_BINARY --version)"
-          exit 0
+          installed_version=$("$PB_BINARY" --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          if [ "$installed_version" = "$PB_VERSION" ]; then
+            echo "✅ Pocketbase already installed: $($PB_BINARY --version)"
+            exit 0
+          fi
+          echo "Updating Pocketbase from ${installed_version} to ${PB_VERSION}..."
         fi
 
         echo "Downloading Pocketbase $PB_VERSION for $PLATFORM..."
@@ -68,10 +72,10 @@ runs:
         # sha256 per platform, from the release's checksums.txt. Must be
         # updated together with the pinned version above.
         case "${PB_VERSION}_${PLATFORM}" in
-          0.36.0_darwin_amd64) expected="27036082ed1a6d33980ee10646455db6b30e1cf48b18abfe3882249b60e18029" ;;
-          0.36.0_darwin_arm64) expected="73739a1f5bdc9ad86fc8bdf8f7c25d45c882f08c238c506e99e14aed8a7e3d81" ;;
-          0.36.0_linux_amd64)  expected="8a49425c867c62b9327c2f132a4229aba22fbd2f380578ae860264aaea1307de" ;;
-          0.36.0_linux_arm64)  expected="9e157b691478abe2a09eb9ac0d73a6c651f47d1ae354cea7fd7047a6d4ea6385" ;;
+          0.40.6_darwin_amd64) expected="970464cfdb8faf0ad57e0b6b806fd85e81f99cb78000a1c9f78cdcb1b36d4b7a" ;;
+          0.40.6_darwin_arm64) expected="7f2f7544e9ee5994ab69f84b22a4ab9a3bcfed58c1dad7206d05ebeb753f968b" ;;
+          0.40.6_linux_amd64)  expected="0e1f609158ed945f809f8a02ae012aa0427129c66ebb63c1aee76f2c0309373f" ;;
+          0.40.6_linux_arm64)  expected="d22c66ceb67ca92b7d767f36d826e848a276bcfa3c197ead20bf87c42208984f" ;;
           *) echo "No pinned checksum for ${PB_VERSION}_${PLATFORM}"; exit 1 ;;
         esac
 

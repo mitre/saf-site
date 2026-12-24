@@ -141,6 +141,7 @@ title="Enterprise Ready"
 | `title` | `string` | `-` | Main section title |
 | `description` | `string` | `-` | Section description |
 | `orientation` | `union` | `'vertical'` | Layout orientation |
+| `ratio` | `union` | `'equal'` | Column split ratio for horizontal orientation on desktop |
 | `reverse` | `boolean` | `false` | Reverse content and visual order |
 | `variant` | `union` | `'default'` | Background variant |
 | `links` | `Array` | `-` | Array of link buttons |
@@ -185,6 +186,8 @@ export interface PageSectionProps {
   description?: string
   /** Layout orientation */
   orientation?: 'vertical' | 'horizontal'
+  /** Column split ratio for horizontal orientation on desktop */
+  ratio?: 'equal' | 'wide-visual' | 'wide-content'
   /** Reverse content and visual order */
   reverse?: boolean
   /** Background variant */

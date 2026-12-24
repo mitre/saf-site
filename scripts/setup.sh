@@ -381,7 +381,7 @@ check_pocketbase() {
     echo ""
 
     local pb_binary="$POCKETBASE_DIR/pocketbase"
-    local pb_version="0.36.0"
+    local pb_version="0.40.6"
 
     # Detect platform
     local os arch pb_os pb_arch
@@ -419,11 +419,18 @@ check_pocketbase() {
         chmod +x "$pb_binary" 2>/dev/null || true
     fi
 
-    # Try to run it to verify it's the right platform
+    # Try to run it to verify it's the right platform and pinned version
     if [ "$need_download" = false ] && [ -f "$pb_binary" ]; then
         if ! "$pb_binary" --version &>/dev/null; then
             warn "Pocketbase binary exists but won't run (wrong platform?)"
             need_download=true
+        else
+            local installed_version
+            installed_version=$("$pb_binary" --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+            if [ "$installed_version" != "$pb_version" ]; then
+                warn "Pocketbase $installed_version found (expected $pb_version)"
+                need_download=true
+            fi
         fi
     fi
 
@@ -450,10 +457,10 @@ check_pocketbase() {
 # .github/actions/setup-pocketbase/action.yml).
 pocketbase_checksum() {
     case "$1" in
-        0.36.0_darwin_amd64) echo "27036082ed1a6d33980ee10646455db6b30e1cf48b18abfe3882249b60e18029" ;;
-        0.36.0_darwin_arm64) echo "73739a1f5bdc9ad86fc8bdf8f7c25d45c882f08c238c506e99e14aed8a7e3d81" ;;
-        0.36.0_linux_amd64)  echo "8a49425c867c62b9327c2f132a4229aba22fbd2f380578ae860264aaea1307de" ;;
-        0.36.0_linux_arm64)  echo "9e157b691478abe2a09eb9ac0d73a6c651f47d1ae354cea7fd7047a6d4ea6385" ;;
+        0.40.6_darwin_amd64) echo "970464cfdb8faf0ad57e0b6b806fd85e81f99cb78000a1c9f78cdcb1b36d4b7a" ;;
+        0.40.6_darwin_arm64) echo "7f2f7544e9ee5994ab69f84b22a4ab9a3bcfed58c1dad7206d05ebeb753f968b" ;;
+        0.40.6_linux_amd64)  echo "0e1f609158ed945f809f8a02ae012aa0427129c66ebb63c1aee76f2c0309373f" ;;
+        0.40.6_linux_arm64)  echo "d22c66ceb67ca92b7d767f36d826e848a276bcfa3c197ead20bf87c42208984f" ;;
         *) echo "" ;;
     esac
 }

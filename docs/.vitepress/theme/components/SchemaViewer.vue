@@ -115,6 +115,8 @@ onMounted(async () => {
           :theme="theme"
           copyable
           sort
+          tabindex="0"
+          :aria-label="`${tab.label} JSON schema`"
         />
       </TabsContent>
     </TabsRoot>
@@ -128,6 +130,8 @@ onMounted(async () => {
       :theme="theme"
       copyable
       sort
+      tabindex="0"
+      aria-label="HDF JSON schema"
     />
   </div>
 </template>
@@ -203,5 +207,29 @@ onMounted(async () => {
   border-radius: 8px !important;
   max-height: 900px;
   overflow: auto;
+}
+
+/* Keyboard focus indicator for the scrollable JSON viewer (WCAG 2.4.7). */
+.jv-container:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/* Upstream vue3-json-viewer light-mode token colors fail WCAG AA 4.5:1 on #fff
+   (e.g. #49b3ff button, #fc1e70 boolean, #42b983 string). Darken to >= 4.5:1. */
+.jv-container.jv-light .jv-button {
+  color: #005288;
+}
+
+.jv-container.jv-light .jv-item.jv-boolean {
+  color: #b80f4f;
+}
+
+.jv-container.jv-light .jv-item.jv-string {
+  color: #166534;
+}
+
+.jv-container.jv-light .jv-item.jv-number {
+  color: #9a3412;
 }
 </style>

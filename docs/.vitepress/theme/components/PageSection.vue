@@ -55,6 +55,8 @@ export interface PageSectionProps {
   description?: string
   /** Layout orientation */
   orientation?: 'vertical' | 'horizontal'
+  /** Column split ratio for horizontal orientation on desktop */
+  ratio?: 'equal' | 'wide-visual' | 'wide-content'
   /** Reverse content and visual order */
   reverse?: boolean
   /** Background variant */
@@ -70,6 +72,7 @@ export interface PageSectionProps {
 const props = withDefaults(defineProps<PageSectionProps>(), {
   as: 'section',
   orientation: 'vertical',
+  ratio: 'equal',
   reverse: false,
   variant: 'default',
   align: 'center',
@@ -101,6 +104,7 @@ const hasVisual = computed(() => !!slots.default)
     class="page-section"
     :class="[
       `page-section--${orientation}`,
+      `page-section--ratio-${ratio}`,
       `page-section--${variant}`,
       `page-section--align-${align}`,
       {
@@ -151,6 +155,7 @@ const hasVisual = computed(() => !!slots.default)
                   :rel="link.external ? 'noopener noreferrer' : undefined"
                   :variant="link.variant || (index === 0 ? 'default' : 'outline')"
                   size="lg"
+                  class="px-5"
                 >
                   {{ link.label }}
                 </Button>
@@ -312,7 +317,23 @@ const hasVisual = computed(() => !!slots.default)
   .page-section--horizontal .page-section-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    gap: 2.5rem;
+  }
+
+  .page-section--horizontal.page-section--ratio-wide-visual .page-section-container {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .page-section--horizontal.page-section--ratio-wide-visual.page-section--reverse .page-section-container {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .page-section--horizontal.page-section--ratio-wide-content .page-section-container {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+  }
+
+  .page-section--horizontal.page-section--ratio-wide-content.page-section--reverse .page-section-container {
+    grid-template-columns: 12rem minmax(0, 1fr);
   }
 
   /* Alignment for grid */
@@ -343,6 +364,20 @@ const hasVisual = computed(() => !!slots.default)
 
   .page-section-description {
     font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-section--horizontal .page-section-container {
+    gap: 4rem;
+  }
+
+  .page-section--horizontal.page-section--ratio-wide-content .page-section-container {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .page-section--horizontal.page-section--ratio-wide-content.page-section--reverse .page-section-container {
+    grid-template-columns: 2fr 3fr;
   }
 }
 </style>
